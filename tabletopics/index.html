@@ -12,7 +12,20 @@ main{width:min(1050px,94%);margin:auto;padding:36px 0 56px}header{text-align:cen
 .layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1fr);gap:22px;align-items:center}
 .card{background:#1c1c25ed;border:1px solid #ffffff18;border-radius:22px;padding:24px;box-shadow:0 18px 50px #0005}
 .wheel-wrap{position:relative;width:min(100%,430px);aspect-ratio:1;margin:auto}
-canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 0 18px #ff4b5540);will-change:transform}\n.wheel-wrap:after{content:"";position:absolute;inset:9%;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px #ffffff16,0 0 35px #ff4b5520;animation:wheelGlow 3s ease-in-out infinite}\n.pointer{animation:pointerFloat 1.6s ease-in-out infinite;transform-origin:50% 0}\n.card{animation:cardRise .7s cubic-bezier(.2,.8,.2,1) both}\n.layout .card:nth-child(2){animation-delay:.12s}\n.primary{box-shadow:0 8px 24px #ff4b5540}\n.primary:not(:disabled){animation:buttonGlow 2.4s ease-in-out infinite}\n.question{transition:background .3s}\n.question.reveal{animation:questionReveal .65s cubic-bezier(.18,.89,.32,1.28)}\n@keyframes cardRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}\n@keyframes wheelGlow{0%,100%{opacity:.35;transform:scale(.99)}50%{opacity:.85;transform:scale(1.01)}}\n@keyframes pointerFloat{0%,100%{translate:0 0}50%{translate:0 5px}}\n@keyframes buttonGlow{0%,100%{box-shadow:0 8px 24px #ff4b5540}50%{box-shadow:0 8px 32px #ff4b5580}}\n@keyframes questionReveal{0%{opacity:0;transform:translateY(14px) scale(.97);filter:blur(5px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 0 18px #ff4b5540);will-change:transform}
+.wheel-wrap:after{content:"";position:absolute;inset:9%;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px #ffffff16,0 0 35px #ff4b5520;animation:wheelGlow 3s ease-in-out infinite}
+.pointer{animation:pointerFloat 1.6s ease-in-out infinite;transform-origin:50% 0}
+.card{animation:cardRise .7s cubic-bezier(.2,.8,.2,1) both}
+.layout .card:nth-child(2){animation-delay:.12s}
+.primary{box-shadow:0 8px 24px #ff4b5540}
+.primary:not(:disabled){animation:buttonGlow 2.4s ease-in-out infinite}
+.question{transition:background .3s}
+.question.reveal{animation:questionReveal .65s cubic-bezier(.18,.89,.32,1.28)}
+@keyframes cardRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wheelGlow{0%,100%{opacity:.35;transform:scale(.99)}50%{opacity:.85;transform:scale(1.01)}}
+@keyframes pointerFloat{0%,100%{translate:0 0}50%{translate:0 5px}}
+@keyframes buttonGlow{0%,100%{box-shadow:0 8px 24px #ff4b5540}50%{box-shadow:0 8px 32px #ff4b5580}}
+@keyframes questionReveal{0%{opacity:0;transform:translateY(14px) scale(.97);filter:blur(5px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 .pointer{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:0;border-bottom:31px solid #fff;filter:drop-shadow(0 3px 5px #0008);z-index:2}
 .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 12px}
 label{font-weight:650}input{width:90px;padding:10px 12px;border:1px solid #ffffff30;border-radius:10px;background:#111118;color:white;font:inherit}
@@ -243,7 +256,8 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
   const bank = questions.map((question, index) => ({ id: index + 1, question }));
   const $ = id => document.getElementById(id);
   const canvas = $("wheel"), ctx = canvas.getContext("2d");
-  let total = 6, remaining = [], usedQuestions = new Set(), angle = 0, spinning = false, currentNumber = null;\n  canvas.style.transformOrigin = "50% 50%";
+  let total = 6, remaining = [], usedQuestions = new Set(), angle = 0, spinning = false, currentNumber = null;
+  canvas.style.transformOrigin = "50% 50%";
   const colors = ["#ff525d","#ff9f43","#ffd166","#6bcB77","#4d96ff","#845ec2","#d65db1","#00c9a7"];
   const storageKey = "tdbnz-tabletopics-session-v2";
 
@@ -296,7 +310,8 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
     const delta=extraTurns+((targetRotation-(from%(Math.PI*2))+Math.PI*2)%(Math.PI*2));
     const to=from+delta;
     const duration=3600;
-    const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;\n    $("question").classList.remove("reveal");
+    const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("question").classList.remove("reveal");
     $("spin").disabled=true;
     canvas.style.transition="none";
     canvas.style.transform="rotate("+from+"rad)";
@@ -314,7 +329,9 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
       do{qi=Math.floor(Math.random()*bank.length);}while(usedQuestions.has(qi));
       usedQuestions.add(qi);
       $("kicker").textContent="Number "+chosen;
-      $("question").textContent=bank[qi];\n      void $("question").offsetWidth;\n      $("question").classList.add("reveal");
+      $("question").textContent=bank[qi].question;
+      void $("question").offsetWidth;
+      $("question").classList.add("reveal");
       $("picked").textContent="Question "+usedQuestions.size+" of "+bank.length+" · Number "+chosen+" crossed off";
       spinning=false;save();update();
     };
