@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table Topics Spinner | Tdbnz Coding</title>
+<meta name="description" content="Spin for a random Table Topics question. Choose your wheel size and avoid repeats during your session.">
+<style>
+:root{color-scheme:dark;--bg:#101014;--panel:#1c1c25;--accent:#ff4b55;--muted:#b8b8c6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29213a,#101014 55%);color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(1050px,94%);margin:auto;padding:36px 0 56px}header{text-align:center;margin-bottom:24px}h1{font-size:clamp(2rem,5vw,3.3rem);margin:0 0 8px}header p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1fr);gap:22px;align-items:center}
+.card{background:#1c1c25ed;border:1px solid #ffffff18;border-radius:22px;padding:24px;box-shadow:0 18px 50px #0005}
+.wheel-wrap{position:relative;width:min(100%,430px);aspect-ratio:1;margin:auto}
+canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:0;border-bottom:31px solid #fff;filter:drop-shadow(0 3px 5px #0008);z-index:2}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 12px}
+label{font-weight:650}input{width:90px;padding:10px 12px;border:1px solid #ffffff30;border-radius:10px;background:#111118;color:white;font:inherit}
+button{border:0;border-radius:12px;padding:12px 20px;font:700 1rem inherit;cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.primary{background:var(--accent);color:#fff;flex:1}.secondary{background:#343440;color:#fff}
+.note,.status{color:var(--muted);font-size:.92rem}
+.question{min-height:180px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.kicker{color:#ff8990;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:800}
+#question{font-size:clamp(1.35rem,3vw,2rem);line-height:1.3;margin:12px 0}
+#picked{color:var(--muted);font-size:.9rem}
+.stats{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff18;padding-top:16px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.card{padding:18px}main{padding-top:24px}.question{min-height:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Table Topics Spinner</h1><p>Spin for a question. Each question is used only once in this session.</p></header>
+<div class="layout">
+<section class="card" aria-label="Spinning wheel">
+<div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><canvas id="wheel" width="900" height="900" aria-label="Wheel showing available numbers"></canvas></div>
+<div class="controls"><label for="count">Numbers on wheel</label><input id="count" type="number" min="1" max="300" value="30"><button id="set" class="secondary">Set wheel</button></div>
+<div class="controls"><button id="spin" class="primary">SPIN</button><button id="reset" class="secondary">New session</button></div>
+<p class="note">The wheel starts with 30 numbers. Choose 1–300 before spinning. Used numbers are crossed off and questions won't repeat until you start a new session.</p>
+</section>
+<section class="card">
+<div class="question" aria-live="polite"><div class="kicker" id="kicker">Your question</div><div id="question">Ready? Press Spin to get your first Table Topics question.</div><div id="picked"></div></div>
+<div class="stats"><span id="remaining">30 numbers left</span><span id="bank">300+ questions in the bank</span></div>
+</section>
+</div>
+</main>
+<script>
+(() => {
+  // 36 themes × 10 distinct question angles = 360 questions.
+  const themes = [
+    "a small act of kindness","a lesson learned the hard way","a memorable journey","a surprising discovery","a personal achievement","a favourite book or film",
+    "a useful invention","a childhood memory","a time you took a risk","a place you would love to visit","a meaningful tradition","a skill you would like to learn",
+    "a time you changed your mind","a person who inspires you","a perfect day","a difficult decision","a funny misunderstanding","a goal for the future",
+    "a moment you felt proud","a new experience","a thing you could not live without","a challenge you overcame","a piece of advice","a special celebration",
+    "a time you helped someone","a habit you would like to change","a topic you could talk about for hours","a moment that made you laugh","a job you would try for a day","a way technology affects life",
+    "a rule you would change","a talent you admire","a time you were brave","a favourite way to relax","a lesson from a mistake","something you are curious about"
+  ];
+  const angles = [
+    "Tell us about {theme}. What happened, and why does it stand out?",
+    "What is one detail about {theme} that people might not expect?",
+    "What did {theme} teach you, and how has it stayed with you?",
+    "If you could relive or revisit {theme}, what would you do differently?",
+    "Who else was involved in {theme}, and what did they add to the experience?",
+    "Describe {theme} using three words, then explain your choices.",
+    "What would you say to someone facing {theme} for the first time?",
+    "How has your view of {theme} changed over time?",
+    "What is the funniest or most surprising part of {theme}?",
+    "Why is {theme} worth sharing with this group?"
+  ];
+  const bank = themes.flatMap(theme => angles.map(angle => angle.replaceAll("{theme}", theme)));
+  const $ = id => document.getElementById(id);
+  const canvas = $("wheel"), ctx = canvas.getContext("2d");
+  let total = 30, remaining = [], usedQuestions = new Set(), angle = 0, spinning = false, currentNumber = null;
+  const colors = ["#ff525d","#ff9f43","#ffd166","#6bcB77","#4d96ff","#845ec2","#d65db1","#00c9a7"];
+  const storageKey = "tdbnz-tabletopics-session-v1";
+
+  function save(){ sessionStorage.setItem(storageKey, JSON.stringify({total,remaining,usedQuestions:[...usedQuestions],angle,currentNumber})); }
+  function restore(){
+    try { const s=JSON.parse(sessionStorage.getItem(storageKey)); if(s && Number.isInteger(s.total) && Array.isArray(s.remaining) && Array.isArray(s.usedQuestions)){total=s.total;remaining=s.remaining;usedQuestions=new Set(s.usedQuestions);angle=Number(s.angle)||0;currentNumber=s.currentNumber??null;} } catch {}
+  }
+  function draw(){
+    const n=remaining.length, cx=450,cy=450,r=420;
+    ctx.clearRect(0,0,900,900);
+    ctx.beginPath();ctx.arc(cx,cy,r+5,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+    if(!n){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle="#343440";ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 40px system-ui";ctx.textAlign="center";ctx.fillText("All done!",cx,cy);return;}
+    const slice=Math.PI*2/n;
+    remaining.forEach((num,i)=>{
+      const start=angle+i*slice-Math.PI/2,end=start+slice;
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
+      ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle="#fff9";ctx.lineWidth=2;ctx.stroke();
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(start+slice/2);
+      ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#17131c";
+      ctx.font=n>70?"bold 15px system-ui":n>36?"bold 18px system-ui":"bold 24px system-ui";
+      ctx.fillText(String(num),r-18,0);ctx.restore();
+    });
+    ctx.beginPath();ctx.arc(cx,cy,53,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+    ctx.beginPath();ctx.arc(cx,cy,43,0,Math.PI*2);ctx.fillStyle="#1b1b24";ctx.fill();
+    ctx.fillStyle="#fff";ctx.font="bold 18px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("SPIN",cx,cy);
+  }
+  function update(){
+    $("remaining").textContent=remaining.length+" number"+(remaining.length===1?"":"s")+" left";
+    $("spin").disabled=spinning||remaining.length===0||bank.length===usedQuestions.size;
+    $("set").disabled=spinning;
+    $("reset").disabled=spinning;
+    draw();
+  }
+  function startWheel(n){
+    total=n;remaining=Array.from({length:n},(_,i)=>i+1);usedQuestions=new Set();angle=0;currentNumber=null;
+    $("question").textContent="Ready? Press Spin to get your first Table Topics question.";
+    $("kicker").textContent="Your question";$("picked").textContent="";
+    save();update();
+  }
+  function spin(){
+    if(spinning||!remaining.length)return;
+    if(usedQuestions.size>=bank.length){$("question").textContent="You've used every question in the bank. Start a new session to play again.";return;}
+    spinning=true;
+    const chosenIndex=Math.floor(Math.random()*remaining.length);
+    const chosen=remaining[chosenIndex];
+    const slice=Math.PI*2/remaining.length;
+    const target=(Math.PI*2*5)+(Math.PI*2-(chosenIndex+.5)*slice);
+    const from=angle, to=from+target, duration=3400, start=performance.now();
+    $("spin").disabled=true;
+    const ease=t=>1-Math.pow(1-t,4);
+    function frame(now){
+      const t=Math.min(1,(now-start)/duration);angle=from+(to-from)*ease(t);draw();
+      if(t<1){requestAnimationFrame(frame);return;}
+      angle=angle%(Math.PI*2);remaining=remaining.filter(x=>x!==chosen);currentNumber=chosen;
+      let qi;do{qi=Math.floor(Math.random()*bank.length);}while(usedQuestions.has(qi));
+      usedQuestions.add(qi);
+      $("kicker").textContent="Number "+chosen;
+      $("question").textContent=bank[qi];
+      $("picked").textContent="Question "+usedQuestions.size+" of "+bank.length+" · Number "+chosen+" crossed off";
+      spinning=false;save();update();
+    }
+    requestAnimationFrame(frame);
+  }
+  $("spin").addEventListener("click",spin);
+  $("set").addEventListener("click",()=>{
+    const n=Number($("count").value);
+    if(!Number.isInteger(n)||n<1||n>300){$("count").setCustomValidity("Choose a whole number from 1 to 300.");$("count").reportValidity();return;}
+    $("count").setCustomValidity("");startWheel(n);
+  });
+  $("count").addEventListener("input",()=> $("count").setCustomValidity(""));
+  $("reset").addEventListener("click",()=>startWheel(total));
+  restore();$("count").value=total;update();
+})();
+</script>
+</body>
+</html>
