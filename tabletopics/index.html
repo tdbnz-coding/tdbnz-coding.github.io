@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--bg:#101014;--panel:#1c1c25;--accent:#ff4b55;--muted:#b8b8c6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29213a,#101014 55%);color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 main{width:min(1050px,94%);margin:auto;padding:36px 0 56px}header{text-align:center;margin-bottom:24px}h1{font-size:clamp(2rem,5vw,3.3rem);margin:0 0 8px}header p{color:var(--muted);margin:0}
-.layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1fr);gap:22px;align-items:center}
+.layout{display:grid;grid-template-columns:1fr;gap:22px;align-items:center}.layout>.card:first-child{width:100%}.wheel-wrap{width:min(100%,680px)}.layout>.card:nth-child(2){display:none}
 .card{background:#1c1c25ed;border:1px solid #ffffff18;border-radius:22px;padding:24px;box-shadow:0 18px 50px #0005}
 .wheel-wrap{position:relative;width:min(100%,430px);aspect-ratio:1;margin:auto}
 canvas{width:100%;height:100%;display:block;border-radius:50%;background:conic-gradient(#ff525d 0deg 45deg,#ff9f43 45deg 90deg,#ffd166 90deg 135deg,#6bcB77 135deg 180deg,#4d96ff 180deg 225deg,#845ec2 225deg 270deg,#d65db1 270deg 315deg,#00c9a7 315deg 360deg);filter:drop-shadow(0 0 18px #ff4b5540);will-change:transform}
@@ -40,6 +40,7 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
 .stats{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff18;padding-top:16px;color:var(--muted);font-size:.9rem}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.card{padding:18px}main{padding-top:24px}.question{min-height:150px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.question-pop{display:none;position:fixed;inset:0;z-index:10;background:#07070bd9;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}.question-pop.open{display:flex;animation:questionReveal .3s ease both}.pop-card{width:min(720px,100%);background:#211f2c;border:1px solid #ffffff2b;border-radius:26px;padding:clamp(24px,5vw,48px);text-align:center;box-shadow:0 25px 90px #000b}.pop-card #popQuestion{font-size:clamp(1.7rem,4vw,3rem);line-height:1.25;margin:22px 0}.pop-card .primary{width:100%;min-height:58px;font-size:1.15rem}.pop-close{background:#373542;color:#fff;margin-top:12px;width:100%}
 </style>
 </head>
 <body>
@@ -58,6 +59,7 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
 </section>
 </div>
 </main>
+<div class="question-pop" id="questionPop" role="dialog" aria-modal="true" aria-labelledby="popQuestion"><div class="pop-card"><div class="kicker" id="popKicker">Your question</div><div id="popQuestion"></div><button id="spinAgain" class="primary">SPIN AGAIN</button><button id="closeQuestion" class="pop-close">Close question</button></div></div>
 <script>
 (() => {
   // User-provided bank: 190 Table Topics questions.
@@ -260,6 +262,7 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
   canvas.style.transformOrigin = "50% 50%";
   const colors = ["#ff525d","#ff9f43","#ffd166","#6bcB77","#4d96ff","#845ec2","#d65db1","#00c9a7"];
   const storageKey = "tdbnz-tabletopics-session-v2";
+  function closeQuestion(){ $("questionPop").classList.remove("open"); }
 
   function save(){ try { sessionStorage.setItem(storageKey, JSON.stringify({total,remaining,usedQuestions:[...usedQuestions],angle,currentNumber})); } catch {} }
   function restore(){
@@ -292,6 +295,7 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
     draw();
   }
   function startWheel(n){
+    closeQuestion(); $("spin").textContent="SPIN";
     total=n;canvas.style.transition="none";canvas.style.transform="rotate(0rad)";remaining=Array.from({length:n},(_,i)=>i+1);usedQuestions=new Set();angle=0;currentNumber=null;
     $("question").textContent="Ready? Press Spin to get your first Table Topics question.";
     $("kicker").textContent="Your question";$("picked").textContent="";
@@ -330,6 +334,10 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
       usedQuestions.add(qi);
       $("kicker").textContent="Number "+chosen;
       $("question").textContent=bank[qi].question;
+      $("popKicker").textContent="Number "+chosen+" — your Table Topics question";
+      $("popQuestion").textContent=bank[qi].question;
+      $("questionPop").classList.add("open");
+      $("spin").textContent="SPIN AGAIN";
       void $("question").offsetWidth;
       $("question").classList.add("reveal");
       $("picked").textContent="Question "+usedQuestions.size+" of "+bank.length+" · Number "+chosen+" crossed off";
@@ -341,6 +349,8 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
     else setTimeout(finish,duration+150);
   }
   $("spin").addEventListener("click",spin);
+  $("spinAgain").addEventListener("click",()=>{closeQuestion();spin();});
+  $("closeQuestion").addEventListener("click",closeQuestion);
   $("set").addEventListener("click",()=>{
     const n=Number($("count").value);
     if(!Number.isInteger(n)||n<1||n>300){$("count").setCustomValidity("Choose a whole number from 1 to 300.");$("count").reportValidity();return;}
