@@ -71,7 +71,7 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
   const bank = themes.flatMap(theme => angles.map(angle => angle.replaceAll("{theme}", theme)));
   const $ = id => document.getElementById(id);
   const canvas = $("wheel"), ctx = canvas.getContext("2d");
-  let total = 30, remaining = [], usedQuestions = new Set(), angle = 0, spinning = false, currentNumber = null;
+  let total = 30, remaining = [], usedQuestions = new Set(), angle = 0, spinning = false, currentNumber = null;\n  canvas.style.transformOrigin = "50% 50%";
   const colors = ["#ff525d","#ff9f43","#ffd166","#6bcB77","#4d96ff","#845ec2","#d65db1","#00c9a7"];
   const storageKey = "tdbnz-tabletopics-session-v1";
 
@@ -86,7 +86,7 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
     if(!n){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle="#343440";ctx.fill();ctx.fillStyle="#fff";ctx.font="bold 40px system-ui";ctx.textAlign="center";ctx.fillText("All done!",cx,cy);return;}
     const slice=Math.PI*2/n;
     remaining.forEach((num,i)=>{
-      const start=angle+i*slice-Math.PI/2,end=start+slice;
+      const start=i*slice-Math.PI/2,end=start+slice;
       ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();
       ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle="#fff9";ctx.lineWidth=2;ctx.stroke();
       ctx.save();ctx.translate(cx,cy);ctx.rotate(start+slice/2);
@@ -119,23 +119,37 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
     const chosen=remaining[chosenIndex];
     const slice=Math.PI*2/remaining.length;
     const from=angle;
-    const desired=(Math.PI*2-(chosenIndex+.5)*slice)%(Math.PI*2);
-    const target=(Math.PI*2*5)+((desired-(from%(Math.PI*2))+Math.PI*2)%(Math.PI*2));
-    const to=from+target, duration=3400, start=performance.now();
+    const targetRotation=(Math.PI*2-(chosenIndex+.5)*slice)%(Math.PI*2);
+    const extraTurns=Math.PI*2*(5+Math.floor(Math.random()*3));
+    const delta=extraTurns+((targetRotation-(from%(Math.PI*2))+Math.PI*2)%(Math.PI*2));
+    const to=from+delta;
+    const duration=3600;
+    const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     $("spin").disabled=true;
-    const ease=t=>1-Math.pow(1-t,4);
-    function frame(now){
-      const t=Math.min(1,(now-start)/duration);angle=from+(to-from)*ease(t);draw();
-      if(t<1){requestAnimationFrame(frame);return;}
-      angle=angle%(Math.PI*2);remaining=remaining.filter(x=>x!==chosen);currentNumber=chosen;
-      let qi;do{qi=Math.floor(Math.random()*bank.length);}while(usedQuestions.has(qi));
+    canvas.style.transition="none";
+    canvas.style.transform="rotate("+from+"rad)";
+    // Force the starting transform to be applied before enabling the transition.
+    void canvas.offsetWidth;
+    canvas.style.transition=reduceMotion?"none":"transform "+duration+"ms cubic-bezier(.12,.72,.08,1)";
+    canvas.style.transform="rotate("+to+"rad)";
+    const finish=()=>{
+      if(!spinning)return;
+      canvas.removeEventListener("transitionend",onEnd);
+      angle=to%(Math.PI*2);
+      remaining=remaining.filter(x=>x!==chosen);
+      currentNumber=chosen;
+      let qi;
+      do{qi=Math.floor(Math.random()*bank.length);}while(usedQuestions.has(qi));
       usedQuestions.add(qi);
       $("kicker").textContent="Number "+chosen;
       $("question").textContent=bank[qi];
       $("picked").textContent="Question "+usedQuestions.size+" of "+bank.length+" · Number "+chosen+" crossed off";
       spinning=false;save();update();
-    }
-    requestAnimationFrame(frame);
+    };
+    const onEnd=e=>{if(e.propertyName==="transform")finish();};
+    canvas.addEventListener("transitionend",onEnd);
+    if(reduceMotion)finish();
+    else setTimeout(finish,duration+150);
   }
   $("spin").addEventListener("click",spin);
   $("set").addEventListener("click",()=>{
