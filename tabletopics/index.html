@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Table Topics Spinner | Tdbnz Coding</title>
-<meta name="description" content="Spin for a random Table Topics question. Choose your wheel size and avoid repeats during your session.">
+<meta name="description" content="Spin for an easy, friendly Table Topics question. Great for getting everyone talking, with no difficult answers needed.">
 <style>
 :root{color-scheme:dark;--bg:#101014;--panel:#1c1c25;--accent:#ff4b55;--muted:#b8b8c6}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29213a,#101014 55%);color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -31,7 +31,7 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
 </head>
 <body>
 <main>
-<header><h1>Table Topics Spinner</h1><p>Spin for a question. Each question is used only once in this session.</p></header>
+<header><h1>Table Topics Spinner</h1><p>Easy, friendly questions anyone can answer. Spin and start a conversation!</p></header>
 <div class="layout">
 <section class="card" aria-label="Spinning wheel">
 <div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><canvas id="wheel" width="900" height="900" aria-label="Wheel showing available numbers"></canvas></div>
@@ -47,26 +47,26 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
 </main>
 <script>
 (() => {
-  // 36 themes × 10 distinct question angles = 360 questions.
+  // 36 easy, everyday topics × 10 friendly prompts = 360 questions.
   const themes = [
-    "a small act of kindness","a lesson learned the hard way","a memorable journey","a surprising discovery","a personal achievement","a favourite book or film",
-    "a useful invention","a childhood memory","a time you took a risk","a place you would love to visit","a meaningful tradition","a skill you would like to learn",
-    "a time you changed your mind","a person who inspires you","a perfect day","a difficult decision","a funny misunderstanding","a goal for the future",
-    "a moment you felt proud","a new experience","a thing you could not live without","a challenge you overcame","a piece of advice","a special celebration",
-    "a time you helped someone","a habit you would like to change","a topic you could talk about for hours","a moment that made you laugh","a job you would try for a day","a way technology affects life",
-    "a rule you would change","a talent you admire","a time you were brave","a favourite way to relax","a lesson from a mistake","something you are curious about"
+    "your favourite food","a great weekend","your favourite season","a fun hobby","a favourite song","a film you enjoyed",
+    "your favourite place to eat","a pet or animal you like","a game you enjoy","your favourite holiday","a tasty treat","a place in your town",
+    "something that makes you laugh","a favourite family tradition","a good day out","a favourite thing to do outside","a small thing you enjoy","a meal you can cook",
+    "a memorable birthday","a favourite school subject","a useful thing you own","a fun thing to do with friends","a favourite way to relax","a place you would like to see",
+    "a kind thing someone did","a funny moment","a job that sounds interesting","a new thing you tried","a favourite drink","something you are good at",
+    "a simple thing that cheers you up","a book or story you liked","a favourite celebration","something you would like to try","a nice surprise","a perfect day off"
   ];
   const angles = [
-    "Tell us about {theme}. What happened, and why does it stand out?",
-    "What is one detail about {theme} that people might not expect?",
-    "What did {theme} teach you, and how has it stayed with you?",
-    "If you could relive or revisit {theme}, what would you do differently?",
-    "Who else was involved in {theme}, and what did they add to the experience?",
-    "Describe {theme} using three words, then explain your choices.",
-    "What would you say to someone facing {theme} for the first time?",
-    "How has your view of {theme} changed over time?",
-    "What is the funniest or most surprising part of {theme}?",
-    "Why is {theme} worth sharing with this group?"
+    "What do you like about {theme}?",
+    "Can you tell us about a time you enjoyed {theme}?",
+    "Who would you share {theme} with?",
+    "What is one thing everyone should know about {theme}?",
+    "If you had a free day for {theme}, what would you do?",
+    "What is your favourite memory of {theme}?",
+    "What makes {theme} fun or interesting?",
+    "What would you recommend to someone who is new to {theme}?",
+    "What is one little detail about {theme} that you love?",
+    "In a few words, why do you enjoy {theme}?"
   ];
   const bank = themes.flatMap(theme => angles.map(angle => angle.replaceAll("{theme}", theme)));
   const $ = id => document.getElementById(id);
