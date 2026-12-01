@@ -71,7 +71,7 @@ button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:disabled{o
   const bank = themes.flatMap(theme => angles.map(angle => angle.replaceAll("{theme}", theme)));
   const $ = id => document.getElementById(id);
   const canvas = $("wheel"), ctx = canvas.getContext("2d");
-  let total = 30, remaining = [], usedQuestions = new Set(), angle = 0, spinning = false, currentNumber = null;\n  canvas.style.transformOrigin = "50% 50%";
+  let total = 6, remaining = [], usedQuestions = new Set(), angle = 0, spinning = false, currentNumber = null;\n  canvas.style.transformOrigin = "50% 50%";
   const colors = ["#ff525d","#ff9f43","#ffd166","#6bcB77","#4d96ff","#845ec2","#d65db1","#00c9a7"];
   const storageKey = "tdbnz-tabletopics-session-v2";
 
