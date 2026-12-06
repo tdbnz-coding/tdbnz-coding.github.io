@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#183b32">
 <title>Christmas Cookies | Thomas's Recipe Book</title>
-<meta name="description" content="Easy no-chill vanilla Christmas sugar cookies. A festive cut-out biscuit recipe with cups and metric measurements.">
+<meta name="description" content="Classic and gluten-free vanilla Christmas sugar cookie recipes, with metric and cup measurements and a printable recipe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">\n<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -34,17 +34,19 @@
 <img class="feature-img" src="https://i.postimg.cc/XqCvtFwV/image.png" alt="Rolling and cutting Christmas cookie dough">
 <p><strong>Recipe video:</strong> Watch the original creator's video channel for more recipe inspiration.</p><a class="video-link" href="https://www.youtube-nocookie.com/channel/UCgpnjdjVpDEFtp1EtmPyLzQ" target="_blank" rel="noopener">Watch recipe videos ↗</a>
 </section>
-<section class="section" id="recipe"><div class="eyebrow">Let's get baking</div><h2 class="section-title">The recipe</h2><p>Plain, sweet vanilla biscuits that are perfect for icing and decorating — and just as lovely served plain. Choose your preferred measurements below.</p>
-<div class="note gluten-free-note" style="background:#eef4ed;border-left-color:#4d8061">
-<strong>🌾 Gluten-free option</strong>
-<p style="margin:8px 0 10px">You can make these Christmas cookies gluten free. Replace the <strong>375 g plain flour</strong> with <strong>375 g gluten-free plain flour (a 1:1 baking blend)</strong>. Choose a blend designed for baking; if it does not already contain xanthan gum, mix in <strong>1 teaspoon xanthan gum</strong>.</p>
-<p style="margin:0 0 8px"><strong>For the best texture:</strong> After mixing, let the dough rest for 15 minutes so the flour can absorb the moisture. If it feels sticky, chill it for 20–30 minutes. Roll it between two sheets of baking paper, then cut and bake as directed. Gluten-free dough can be a little more delicate, so lift the shapes carefully.</p>
-<p style="margin:0"><strong>Important:</strong> Check that your baking powder, vanilla, icing and decorations are labelled gluten free. If baking for someone with coeliac disease, use clean utensils, trays and surfaces and avoid cross-contamination.</p>
+<section class="section" id="recipe"><div class="eyebrow">Let's get baking</div><h2 class="section-title">The recipe</h2><p id="recipeIntro">Plain, sweet vanilla biscuits that are perfect for icing and decorating — and just as lovely served plain. Choose your preferred measurements below.</p>
+<div class="recipe-choice mb-3" aria-label="Choose recipe version">
+<strong class="d-block mb-2">Choose your recipe</strong>
+<div class="btn-group flex-wrap" role="group" aria-label="Recipe version">
+<button type="button" class="btn btn-success active" id="standardRecipeBtn" aria-pressed="true">Original recipe</button>
+<button type="button" class="btn btn-outline-success" id="glutenFreeRecipeBtn" aria-pressed="false">🌾 Gluten-free recipe</button>
 </div>
-<div class="recipe-card"><div class="recipe-head"><div><h2>Christmas Vanilla Cookies</h2><div class="source">Easy cut-out biscuits · No dough chilling</div></div><span class="pill">Christmas favourite</span></div>\n<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mt-3"><span class="small text-secondary">Ready to bake? Print a clean copy of the recipe.</span><button class="btn btn-success print-button" type="button" onclick="window.print()">🖨️ Print recipe</button></div>
-<div class="stats"><div><strong>Prep</strong>20 minutes</div><div><strong>Cook</strong>10 minutes</div><div><strong>Oven</strong>180°C</div><div><strong>Yield</strong>About 30–40</div></div>
+<p class="small text-secondary mt-2 mb-0" id="recipeVersionDescription">Classic vanilla sugar cookies made with regular plain flour.</p>
+</div>
+<div class="recipe-card"><div class="recipe-head"><div><h2 id="recipeTitle">Christmas Vanilla Cookies</h2><div class="source" id="recipeSubtitle">Easy cut-out biscuits · No dough chilling</div></div><span class="pill">Christmas favourite</span></div>\n<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mt-3"><span class="small text-secondary">Ready to bake? Print a clean copy of the recipe.</span><button class="btn btn-success print-button" type="button" onclick="window.print()">🖨️ Print recipe</button></div>
+<div class="stats" id="recipeStats"><div><strong>Prep</strong>20 minutes</div><div><strong>Cook</strong>10 minutes</div><div><strong>Oven</strong>180°C</div><div><strong>Yield</strong>About 30–40</div></div>
 <div class="controls"><div class="toggle" role="group" aria-label="Measurement units"><button class="active" id="metricBtn" type="button">Metric</button><button id="cupsBtn" type="button">Cups</button></div><div class="servings"><span>Batch size</span><button id="minus" type="button" aria-label="Decrease batch">−</button><strong id="scale">1×</strong><button id="plus" type="button" aria-label="Increase batch">+</button></div></div>
-<div class="recipe-grid"><section><h3>Ingredients</h3><div id="ingredients"></div></section><section><h3>Instructions</h3><ol class="steps">
+<div class="recipe-grid"><section><h3>Ingredients</h3><div id="ingredients"></div></section><section><h3>Instructions</h3><ol class="steps" id="recipeInstructions">
 <li>Preheat the oven to <strong>180°C / 350°F (160°C fan)</strong>. Line two baking sheets with baking paper.</li>
 <li>Beat the softened butter and sugar until creamy, about one minute.</li>
 <li>Add the egg and vanilla. Beat until fully combined.</li>
@@ -61,18 +63,75 @@
 <p><strong>1. How many?</strong> The number of cookies depends on the size of your cutters and how thickly you roll the dough. This batch makes roughly three trays.</p>
 <p><strong>2. Swapping trays:</strong> Place one tray on the middle oven rack and the other below it. Halfway through baking, swap their positions so they cook evenly.</p>
 <p><strong>3. Recipe inspiration:</strong> This version is adapted from <a href="https://sugarspunrun.com/easy-sugar-cookie-recipe/" target="_blank" rel="noopener">Sugar Spun Run's easy sugar cookie recipe</a>.</p>
+<p><strong>4. Gluten-free recipe source:</strong> The separate gluten-free version is adapted from <a href="https://theglutenfreeaustrian.com/gluten-free-sugar-cookies/" target="_blank" rel="noopener">The Gluten Free Austrian's Gluten Free Sugar Cookies</a>.</p>
 <p><strong>4. Storage:</strong> Keep the cooled cookies in an airtight container for up to a week. They are best during the first few days.</p>
 <div class="note"><strong>Nutrition per cookie (approx.):</strong><div class="nutrition"><div><strong>96</strong>Calories</div><div><strong>12 g</strong>Carbs</div><div><strong>1 g</strong>Protein</div><div><strong>5 g</strong>Fat</div><div><strong>3 g</strong>Sat. fat</div><div><strong>16 mg</strong>Cholesterol</div><div><strong>46 mg</strong>Sodium</div><div><strong>5 g</strong>Sugars</div></div><p class="source" style="margin:12px 0 0">Approximate values per cookie; actual nutrition depends on size and decorations.</p></div>
 </section>
 </article></main>
 <footer class="footer"><strong>Thomas's Recipe Book</strong><p>Good food, happy kitchens and recipes worth sharing.</p></footer>
 <script>
-const data={
- metric:[["Unsalted butter, softened","225 g"],["Caster sugar","200 g"],["Vanilla extract","1½ tsp"],["Large egg","1"],["Plain flour","375 g"],["Baking powder","¾ tsp"],["Salt","¾ tsp"]],
- cups:[["Unsalted butter, softened","1 cup"],["Caster / superfine sugar","1 cup"],["Vanilla extract","1½ tsp"],["Large egg","1"],["Plain / all-purpose flour","3 cups"],["Baking powder","¾ tsp"],["Salt","¾ tsp"]]
+const recipes = {
+standard:{
+title:"Christmas Vanilla Cookies",subtitle:"Easy cut-out biscuits · No dough chilling",
+description:"Classic vanilla sugar cookies made with regular plain flour.",
+intro:"Plain, sweet vanilla biscuits that are perfect for icing and decorating — and just as lovely served plain. Choose your preferred measurements below.",
+stats:[["Prep","20 minutes"],["Cook","10 minutes"],["Oven","180°C"],["Yield","About 30–40"]],
+metric:[["Unsalted butter, softened","225 g"],["Caster sugar","200 g"],["Vanilla extract","1½ tsp"],["Large egg","1"],["Plain flour","375 g"],["Baking powder","¾ tsp"],["Salt","¾ tsp"]],
+cups:[["Unsalted butter, softened","1 cup"],["Caster / superfine sugar","1 cup"],["Vanilla extract","1½ tsp"],["Large egg","1"],["Plain / all-purpose flour","3 cups"],["Baking powder","¾ tsp"],["Salt","¾ tsp"]],
+steps:[
+"Preheat the oven to <strong>180°C / 350°F (160°C fan)</strong>. Line two baking sheets with baking paper.",
+"Beat the softened butter and sugar until creamy, about one minute.",
+"Add the egg and vanilla. Beat until fully combined.",
+"Add the flour, baking powder and salt. Mix slowly at first, then continue until the flour is incorporated. The dough will look a little clumpy.",
+"Lightly flour your work surface. Tip out the dough, bring it together and divide it in half. Shape each half into a disc.",
+"Roll the dough to <strong>3 mm</strong> for thinner, crisp biscuits or <strong>6 mm</strong> for thicker, softer ones. Use a little flour underneath and on top to prevent sticking.",
+"Cut out your shapes and carefully transfer them to the prepared trays with a knife or spatula. Keep any dough waiting for oven space in the fridge.",
+"Bake for about <strong>10 minutes</strong>, swapping the trays halfway through, until the surface is pale and the edges are just starting to turn golden.",
+"Leave the biscuits to cool completely on the trays. They will finish setting as they cool."
+]},
+glutenFree:{
+title:"Gluten-Free Christmas Sugar Cookies",subtitle:"Dedicated gluten-free cut-out recipe · No dough chilling required",
+description:"A separate gluten-free formula based on The Gluten Free Austrian's cut-out sugar cookie recipe. This is not a direct flour swap from the original.",
+intro:"These cookies use a purpose-made gluten-free flour blend, cold butter and a little cornstarch. Mix gently and roll into festive shapes. For best results, use a gluten-free flour blend that already contains xanthan gum.",
+stats:[["Prep","15 minutes"],["Bake","10–14 minutes"],["Oven","163°C"],["Yield","About 40–50"]],
+metric:[["Unsalted butter, cold","226 g"],["Granulated sugar","165 g"],["Kosher salt","½ tsp (2 g)"],["Large egg, cold","1"],["Vanilla extract","1 tsp"],["Gluten-free multipurpose flour blend (with xanthan gum)","400 g"],["Cornstarch (cornflour)","20 g"]],
+cups:[["Unsalted butter, cold","1 cup"],["Granulated sugar","¾ cup + 1 tbsp"],["Kosher salt","½ tsp"],["Large egg, cold","1"],["Vanilla extract","1 tsp"],["Gluten-free multipurpose flour blend (with xanthan gum)","about 3 cups"],["Cornstarch (cornflour)","2½ tbsp"]],
+steps:[
+"Line baking trays with baking paper. Keep the butter and egg cold until you are ready to use them.",
+"In a bowl, whisk together the gluten-free flour, cornstarch and salt.",
+"Place the cold butter and sugar in a mixing bowl. Mix on low just until the butter pieces are coated with sugar. <strong>Do not cream or whip</strong> the butter and sugar; adding air can make the cookies spread.",
+"Add the cold egg and vanilla. Mix on low just until combined. The mixture may look slightly curdled at this stage.",
+"Add the dry ingredients and mix on low until a smooth dough comes together. Scrape down the bowl if needed.",
+"Divide the dough in half. Roll each portion to about <strong>6 mm (¼ inch)</strong> thick on a lightly floured surface, using gluten-free flour for dusting.",
+"Cut into shapes and carefully transfer to the lined trays. You can reroll the scraps up to two times; repeated rerolling can make the cookies shrink.",
+"Bake one tray at a time at <strong>163°C / 325°F</strong> for <strong>10–14 minutes</strong>, depending on cutter size. The cookies should look matte and dry but remain pale; the edges should not brown.",
+"Cool on the tray for a few minutes before carefully moving to a rack. Once completely cool, decorate with icing or enjoy plain."
+]}
 };
-let unit="metric",factor=1;
-function render(){document.getElementById("ingredients").innerHTML=data[unit].map((x,i)=>{let amount=x[1];if(factor!==1){const nums={"225 g":225*factor+" g","200 g":200*factor+" g","1 cup":factor+" cups","1½ tsp":(1.5*factor).toFixed(2).replace(/0$/,"").replace(/\.0$/,"")+" tsp","¾ tsp":(.75*factor).toFixed(2).replace(/0$/,"").replace(/\.0$/,"")+" tsp","3 cups":(3*factor)+" cups","1":factor===1?"1":factor};amount=nums[amount]||amount;}return '<label class="ingredient"><input type="checkbox"><span><strong>'+amount+'</strong> '+x[0]+'</span></label>'}).join("");document.getElementById("scale").textContent=factor+"×"}
+let version="standard",unit="metric",factor=1;
+function amountFor(value){
+if(factor===1)return value;
+if(value==="1")return String(factor);
+const map={"225 g":[225,"g"],"200 g":[200,"g"],"226 g":[226,"g"],"165 g":[165,"g"],"400 g":[400,"g"],"20 g":[20,"g"],"½ tsp (2 g)":[0.5,"tsp"],"½ tsp":[0.5,"tsp"],"¾ tsp":[0.75,"tsp"],"1½ tsp":[1.5,"tsp"],"1 tsp":[1,"tsp"],"1 cup":[1,"cups"],"¾ cup + 1 tbsp":[0.8125,"cups"],"about 3 cups":[3,"cups"],"2½ tbsp":[2.5,"tbsp"],"3 cups":[3,"cups"]};
+const item=map[value];if(!item)return value;
+return (item[0]*factor).toLocaleString("en-NZ",{maximumFractionDigits:2})+" "+item[1];
+}
+function render(){
+const r=recipes[version];
+document.getElementById("recipeTitle").textContent=r.title;
+document.getElementById("recipeSubtitle").textContent=r.subtitle;
+document.getElementById("recipeVersionDescription").textContent=r.description;
+document.getElementById("recipeIntro").textContent=r.intro;
+document.getElementById("recipeStats").innerHTML=r.stats.map(x=>'<div><strong>'+x[0]+'</strong>'+x[1]+'</div>').join("");
+document.getElementById("ingredients").innerHTML=r[unit].map(x=>'<label class="ingredient"><input type="checkbox"><span><strong>'+amountFor(x[1])+'</strong> '+x[0]+'</span></label>').join("");
+document.getElementById("recipeInstructions").innerHTML=r.steps.map(x=>'<li>'+x+'</li>').join("");
+document.getElementById("scale").textContent=factor+"×";
+for(const [id,active] of [["standardRecipeBtn",version==="standard"],["glutenFreeRecipeBtn",version==="glutenFree"]]){
+const b=document.getElementById(id);b.classList.toggle("active",active);b.classList.toggle("btn-success",active);b.classList.toggle("btn-outline-success",!active);b.setAttribute("aria-pressed",String(active));
+}
+}
+document.getElementById("standardRecipeBtn").onclick=()=>{version="standard";factor=1;render()};
+document.getElementById("glutenFreeRecipeBtn").onclick=()=>{version="glutenFree";factor=1;render()};
 document.getElementById("metricBtn").onclick=()=>{unit="metric";document.getElementById("metricBtn").classList.add("active");document.getElementById("cupsBtn").classList.remove("active");render()};
 document.getElementById("cupsBtn").onclick=()=>{unit="cups";document.getElementById("cupsBtn").classList.add("active");document.getElementById("metricBtn").classList.remove("active");render()};
 document.getElementById("minus").onclick=()=>{factor=Math.max(.5,factor-.5);render()};
