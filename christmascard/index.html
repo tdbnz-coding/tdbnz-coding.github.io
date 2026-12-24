@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071526">
+  <meta name="description" content="A little Christmas magic, made just for you. Open your card and share a little joy.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A little Christmas magic 🎄">
+  <meta property="og:description" content="Someone has made a Christmas card just for you. Open it to see your surprise.">
+  <meta property="og:url" content="https://tdbnz-coding.github.io/christmascard/">
+  <title>A Little Christmas Magic 🎄</title>
+  <style>
+    :root{color-scheme:dark;--gold:#f6d889;--cream:#fff7e8;--muted:#c4d0dc;--red:#d85b65;--green:#69b99b}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#183b4b 0,#0b2030 42%,#06111f 100%);color:var(--cream);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+    #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .glow{position:fixed;width:360px;height:360px;border-radius:50%;filter:blur(90px);opacity:.15;pointer-events:none;z-index:0;background:#d7a64b;top:15%;left:calc(50% - 180px)}
+    main{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:28px 18px 36px;text-align:center}
+    .eyebrow{font:600 .72rem/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:12px 0 14px}
+    h1{font-size:clamp(2.35rem,7vw,4.8rem);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.045em;text-shadow:0 4px 30px #0008}
+    .sub{font-size:clamp(1rem,2.6vw,1.2rem);color:var(--muted);max-width:520px;line-height:1.65;margin:17px auto 12px}
+    .scene{position:relative;width:min(100%,390px);height:350px;margin:0 auto 4px;display:grid;place-items:center}
+    .tree{position:relative;width:220px;height:290px;filter:drop-shadow(0 15px 28px #0008);animation:sway 5s ease-in-out infinite}
+    .layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #17664f}
+    .l1{--w:54px;--h:88px;top:28px;border-bottom-color:#237c5d}
+    .l2{--w:78px;--h:104px;top:78px;border-bottom-color:#1d7456}
+    .l3{--w:102px;--h:120px;top:133px;border-bottom-color:#155d49}
+    .trunk{position:absolute;top:238px;left:50%;transform:translateX(-50%);width:29px;height:42px;background:linear-gradient(90deg,#75432e,#b7794b,#70402c);border-radius:3px}
+    .star{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:49px;color:var(--gold);text-shadow:0 0 12px #ffe6a1,0 0 32px #f6ca65;cursor:pointer;animation:twinkle 1.8s ease-in-out infinite;filter:drop-shadow(0 0 12px #f4d27d)}
+    .lights{position:absolute;inset:70px 28px 40px;pointer-events:none}
+    .light{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffd977;box-shadow:0 0 12px 3px #ffd97799;animation:blink 1.6s infinite alternate}
+    .light:nth-child(3n){background:#f28a8f;box-shadow:0 0 12px 3px #f28a8f99;animation-delay:.5s}
+    .light:nth-child(3n+1){background:#a8d8c2;box-shadow:0 0 12px 3px #a8d8c299;animation-delay:1s}
+    .tap{font:600 .78rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 18px;animation:pulse 2s infinite}
+    .card{width:min(100%,570px);padding:clamp(23px,5vw,38px);border:1px solid #f6d88955;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff08);box-shadow:0 24px 80px #0005;backdrop-filter:blur(12px);display:none;animation:rise .8s ease both}
+    .card.show{display:block}
+    .card .ornament{color:var(--gold);font-size:1.4rem;letter-spacing:.5em}
+    .card h2{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:400;margin:13px 0;color:var(--gold)}
+    .message{font-size:clamp(1.05rem,2.8vw,1.25rem);line-height:1.85;color:#fff9ef;white-space:pre-line}
+    .signature{font-style:italic;color:var(--gold);font-size:1.2rem;margin-top:22px}
+    .builder{width:min(100%,570px);margin:25px auto 0;padding:23px;border-radius:18px;background:#061522aa;border:1px solid #ffffff20}
+    .builder h3{font-weight:400;font-size:1.55rem;margin:0 0 8px}
+    .builder p{color:var(--muted);font: .9rem/1.6 Arial,sans-serif;margin:0 0 17px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    input{width:100%;min-width:0;padding:14px 15px;border-radius:10px;border:1px solid #ffffff35;background:#ffffff10;color:white;font:1rem Arial,sans-serif;outline:none}
+    input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f6d88922}
+    input::placeholder{color:#b9c5d0}
+    button,.share a{border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(135deg,#f5d98f,#dcae57);color:#18202a;font:700 .9rem Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,filter .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    button:hover,.share a:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .primary{margin-top:13px;width:100%}
+    .share{display:none;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:15px}
+    .share.show{display:flex}
+    .share a{background:#ffffff12;color:var(--cream);border:1px solid #ffffff30;font-weight:600}
+    .share a.whatsapp{background:#1e9c65;color:white;border-color:#1e9c65}
+    .share a.facebook{background:#2764b5;color:white;border-color:#2764b5}
+    .share a.copy{background:#f5d98f;color:#18202a;border-color:#f5d98f}
+    .note{font: .75rem/1.6 Arial,sans-serif;color:#9eafbd;margin:17px auto 0;max-width:470px}
+    footer{position:relative;z-index:1;text-align:center;padding:0 15px 24px;color:#8295a5;font: .72rem Arial,sans-serif}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#f5d98f;color:#15202a;padding:12px 18px;border-radius:99px;font:600 .85rem Arial,sans-serif;transition:.25s;z-index:5;pointer-events:none}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
+    @keyframes twinkle{0%,100%{transform:translateX(-50%) scale(.92);opacity:.8}50%{transform:translateX(-50%) scale(1.12);opacity:1}}
+    @keyframes blink{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+    @keyframes pulse{0%,100%{opacity:.65}50%{opacity:1}}
+    @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:520px){main{padding:22px 14px 30px}.scene{height:315px}.tree{transform:scale(.9)}.fields{grid-template-columns:1fr}.builder{padding:20px 16px}.share a{flex:1 1 42%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div>
+  <main>
+    <div class="eyebrow">A little festive wonder</div>
+    <h1 id="headline">A Little Christmas<br>Magic</h1>
+    <p class="sub" id="intro">A little surprise is waiting beneath the stars. Take a moment, make a wish, and let the magic begin.</p>
+    <div class="scene" aria-label="An animated Christmas tree">
+      <div class="tree">
+        <div class="star" id="star" role="button" tabindex="0" aria-label="Tap the star to open your Christmas card">★</div>
+        <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
+        <div class="lights">
+          <i class="light" style="left:48%;top:8%"></i><i class="light" style="left:30%;top:29%"></i><i class="light" style="left:68%;top:33%"></i><i class="light" style="left:48%;top:48%"></i><i class="light" style="left:18%;top:61%"></i><i class="light" style="left:78%;top:65%"></i><i class="light" style="left:43%;top:79%"></i><i class="light" style="left:60%;top:90%"></i><i class="light" style="left:88%;top:48%"></i><i class="light" style="left:8%;top:42%"></i>
+        </div><div class="trunk"></div>
+      </div>
+    </div>
+    <div class="tap" id="tapHint">✦ Tap the star to open your card ✦</div>
+    <section class="card" id="card" aria-live="polite">
+      <div class="ornament">✧ ✦ ✧</div>
+      <h2 id="cardTitle">Merry Christmas!</h2>
+      <p class="message" id="cardMessage">May your Christmas be filled with warmth, laughter, and the people who make life special. May the year ahead bring fresh hope, beautiful moments, and plenty of reasons to smile.</p>
+      <div class="signature" id="signature">With love, someone thinking of you ♡</div>
+    </section>
+    <section class="builder" id="builder">
+      <h3>Send a little magic</h3>
+      <p>Create your own Christmas card for someone special. Add your names and share the surprise.</p>
+      <div class="fields">
+        <input id="fromName" maxlength="40" autocomplete="name" placeholder="Your name (from)" aria-label="Your name">
+        <input id="toName" maxlength="40" placeholder="Their name (to)" aria-label="Recipient's name">
+      </div>
+      <button class="primary" id="makeCard">✨ Create my Christmas card</button>
+      <div class="share" id="share">
+        <a class="whatsapp" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="facebook" id="fb" target="_blank" rel="noopener">Facebook</a>
+        <a id="sms">Text message</a>
+        <a class="copy" id="copy">Copy card link</a>
+      </div>
+      <div class="note">Your names are placed in the card link so it can be personalised when opened. This page does not send names to a database.</div>
+    </section>
+  </main>
+  <footer>Made with a little Christmas magic · Merry Christmas 🎄</footer>
+  <div class="toast" id="toast" role="status">Link copied!</div>
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const params = new URLSearchParams(location.search);
+      const from = (params.get('from') || '').slice(0,40);
+      const to = (params.get('to') || '').slice(0,40);
+      const safe = value => value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      if (to) {
+        $('headline').innerHTML = 'A Christmas surprise<br>for you';
+        $('intro').textContent = to + ', someone has sent a little Christmas magic your way.';
+        $('cardTitle').textContent = 'Merry Christmas, ' + to + '!';
+        $('signature').textContent = from ? 'With love, ' + from + ' ♡' : 'With love, someone thinking of you ♡';
+        $('fromName').value = from;
+        $('toName').value = to;
+        $('builder').querySelector('h3').textContent = 'Pass the magic on';
+        $('builder').querySelector('p').textContent = 'Make a Christmas card for someone else and keep the festive cheer travelling.';
+      }
+      function openCard(){ $('card').classList.add('show'); $('tapHint').textContent='✦ Your Christmas surprise ✦'; $('card').scrollIntoView({behavior:'smooth',block:'center'}); }
+      $('star').addEventListener('click',openCard);
+      $('star').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard();}});
+      function makeLink(sender,recipient){
+        const url=new URL(location.href);url.search='';url.hash='';
+        if(sender)url.searchParams.set('from',sender);
+        if(recipient)url.searchParams.set('to',recipient);
+        return url.toString();
+      }
+      $('makeCard').addEventListener('click',()=>{
+        const sender=$('fromName').value.trim(),recipient=$('toName').value.trim();
+        if(!sender&&!recipient){$('fromName').focus();toast('Add at least one name first.');return;}
+        const link=makeLink(sender,recipient);
+        const message=(recipient?recipient+', ':'')+'I made you a little Christmas surprise 🎄 Open your card: '+link;
+        $('wa').href='https://wa.me/?text='+encodeURIComponent(message);
+        $('fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link);
+        $('sms').href='sms:?&body='+encodeURIComponent(message);
+        $('copy').dataset.link=link;
+        $('share').classList.add('show');
+        toast('Your Christmas card is ready!');
+      });
+      async function copyLink(){
+        const link=$('copy').dataset.link;
+        if(!link){toast('Create your card first.');return;}
+        try{await navigator.clipboard.writeText(link);toast('Card link copied!');}
+        catch(e){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Card link copied!');}
+      }
+      $('copy').addEventListener('click',copyLink);
+      let toastTimer;function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2400);}
+      // Gentle snowfall, with a reduced-motion-friendly static fallback.
+      const canvas=$('snow'),ctx=canvas.getContext('2d');let flakes=[],w=0,h=0;
+      function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(90,Math.floor(innerWidth/10))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.7,s:Math.random()*.65+.25,d:Math.random()*0.7-.35}));}
+      function snow(){ctx.clearRect(0,0,innerWidth,innerHeight);ctx.fillStyle='rgba(255,255,255,.78)';for(const f of flakes){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.d;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth;}if(f.x<-5)f.x=innerWidth+5;if(f.x>innerWidth+5)f.x=-5;}requestAnimationFrame(snow);}
+      resize();addEventListener('resize',resize);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)snow();
+    })();
+  </script>
+</body>
+</html>
