@@ -50,6 +50,24 @@
     .music-toggle{min-height:38px;padding:9px 16px;margin:0 0 18px;border:1px solid #f6d88966;background:#ffffff10;color:var(--cream);font:600 .78rem Arial,sans-serif;box-shadow:none}
     .music-toggle[aria-pressed="true"]{background:#f6d889;color:#18202a}
     .music-credit{font: .68rem/1.5 Arial,sans-serif;color:#8295a5;margin:8px auto 0;text-align:center}
+    .scene.envelope-stage{height:0;margin:0;opacity:0;transform:scale(.85);pointer-events:none;transition:height .55s ease,opacity .35s ease,transform .55s ease}
+    .envelope-wrap{display:none;flex-direction:column;align-items:center;gap:14px;margin:4px auto 22px;perspective:900px}
+    .envelope-wrap.show{display:flex;animation:rise .65s ease both}
+    .envelope-trigger{position:relative;width:250px;height:174px;min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:block;overflow:visible;touch-action:manipulation}
+    .envelope-trigger:hover{transform:translateY(-3px);filter:none;box-shadow:none}
+    .envelope-trigger:focus-visible{outline:3px solid #fff1b8;outline-offset:9px;border-radius:12px}
+    .envelope{position:absolute;inset:10px 0 0;height:150px;filter:drop-shadow(0 15px 22px #0007)}
+    .env-back{position:absolute;inset:0;background:linear-gradient(145deg,#f8e4b8,#c89a58);border-radius:9px}
+    .env-letter{position:absolute;left:18px;right:18px;bottom:8px;height:118px;border-radius:5px 5px 2px 2px;background:linear-gradient(160deg,#fffdf4,#f0e4c8);box-shadow:0 2px 8px #38230f35;transition:transform .9s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;color:#8c6639;font:italic 1.05rem Georgia,serif}
+    .env-front{position:absolute;inset:0;background:linear-gradient(145deg,#e5bd79,#bd8748);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 9px 9px}
+    .env-flap{position:absolute;inset:0;background:linear-gradient(160deg,#f6d99e,#d2a15e);clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:50% 0;transition:transform .75s cubic-bezier(.2,.75,.2,1);backface-visibility:hidden}
+    .env-seal{position:absolute;left:50%;top:52%;width:35px;height:35px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6c9a7,#a83d42 68%);border:1px solid #f9d7a0;box-shadow:0 3px 10px #54201d66;color:#fff0d0;font:1rem Georgia,serif;transition:opacity .25s,transform .3s}
+    .envelope-trigger.opening .env-flap{transform:rotateX(180deg)}
+    .envelope-trigger.opening .env-letter{transform:translateY(-88px)}
+    .envelope-trigger.opening .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+    .envelope-trigger.opening{pointer-events:none}
+    .envelope-caption{color:var(--gold);font:600 .78rem/1.5 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0;animation:pulse 2s infinite}
+    .envelope-wrap.dismissed{opacity:0;transform:translateY(-15px);transition:opacity .35s,transform .35s}
     .card{width:min(100%,570px);padding:clamp(23px,5vw,38px);border:1px solid #f6d88955;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff08);box-shadow:0 24px 80px #0005;backdrop-filter:blur(12px);display:none;animation:rise .8s ease both}
     .card.show{display:block}
     .card .ornament{color:var(--gold);font-size:1.4rem;letter-spacing:.5em}
@@ -157,6 +175,18 @@
       </div>
     </div>
     <div class="tap" id="tapHint">✦ Tap the star to open your card ✦</div>
+    <div class="envelope-wrap" id="envelopeWrap">
+      <button class="envelope-trigger" id="envelopeTrigger" type="button" aria-label="Open your sealed Christmas envelope">
+        <span class="envelope" aria-hidden="true">
+          <span class="env-back"></span>
+          <span class="env-letter">A little note for you</span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal">✦</span>
+        </span>
+      </button>
+      <p class="envelope-caption">A little something, sealed with love</p>
+    </div>
     <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Play Christmas music</button>
     <audio id="christmasMusic" preload="none" loop>
       <source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Anonimo_-_We_Wish_You_a_Merry_Christmas.ogg" type="audio/ogg">
@@ -307,6 +337,7 @@
       }
       musicToggle.addEventListener('click',()=>music.paused?playMusic():pauseMusic());
       let opened=false;
+      let envelopeOpened=false;
       function sprinkle(){
         const layer=$('magicBurst');layer.classList.add('show');
         for(let i=0;i<34;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','✧','❄','★','✨'][i%5];s.style.setProperty('--dx',(Math.random()*innerWidth-innerWidth/2)+'px');s.style.setProperty('--dy',(Math.random()*innerHeight-innerHeight/2)+'px');s.style.animationDelay=(Math.random()*.35)+'s';layer.appendChild(s);setTimeout(()=>s.remove(),2400);}
@@ -315,17 +346,30 @@
       function openCard(){
         if(opened)return;opened=true;
         playMusic();
-        $('tapHint').textContent='✦ A little magic is on its way… ✦';
+        $('tapHint').textContent='✦ A little surprise has arrived ✦';
         $('headline').textContent='Just for you…';
-        $('intro').textContent='A little sparkle, a little wonder, and a message made with love.';
+        $('intro').textContent='Someone has sent you a little note. Open the envelope to discover what is inside.';
         sprinkle();
         setTimeout(()=>{
+          $('scene').classList.add('envelope-stage');
+          $('envelopeWrap').classList.add('show');
+          $('envelopeTrigger').focus({preventScroll:true});
+        },850);
+      }
+      function openEnvelope(){
+        if(envelopeOpened)return;envelopeOpened=true;
+        const trigger=$('envelopeTrigger');
+        trigger.classList.add('opening');
+        $('tapHint').textContent='✦ Unfolding a little magic… ✦';
+        setTimeout(()=>{
+          $('envelopeWrap').classList.add('dismissed');
           $('card').classList.add('show');
           $('tapHint').textContent=greeting.hint;
           $('card').scrollIntoView({behavior:'smooth',block:'center'});
           setTimeout(()=>$('builder').classList.add('show'),1100);
-        },850);
+        },1050);
       }
+      $('envelopeTrigger').addEventListener('click',openEnvelope);
       $('star').addEventListener('click',openCard);
       $('star').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard();}});
       function makeLink(sender,recipient,customMessage){
