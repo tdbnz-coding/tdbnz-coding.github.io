@@ -54,6 +54,7 @@
     .card .ornament{color:var(--gold);font-size:1.4rem;letter-spacing:.5em}
     .card h2{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:400;margin:13px 0;color:var(--gold)}
     .message{font-size:clamp(1.05rem,2.8vw,1.25rem);line-height:1.85;color:#fff9ef;white-space:pre-line}
+    .recipient-name{color:var(--gold);font:600 .82rem/1.5 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:-3px 0 16px}
     .signature{font-style:italic;color:var(--gold);font-size:1.2rem;margin-top:22px}
     .builder{display:none;width:min(100%,570px);margin:25px auto 0;padding:23px;border-radius:18px;background:#061522aa;border:1px solid #ffffff20}
     .builder.show{display:block;animation:rise 1s ease both}.builder h3{font-weight:400;font-size:1.55rem;margin:0 0 8px}
@@ -157,6 +158,7 @@
     <section class="card" id="card" aria-live="polite">
       <div class="ornament">✧ ✦ ✧</div>
       <h2 id="cardTitle">Merry Christmas!</h2>
+      <div class="recipient-name" id="cardTo" hidden></div>
       <p class="message" id="cardMessage">May your Christmas be filled with warmth, laughter, and the people who make life special. May the year ahead bring fresh hope, beautiful moments, and plenty of reasons to smile.</p>
       <div class="signature" id="signature">With love, someone thinking of you ♡</div>
     </section>
@@ -261,15 +263,16 @@
       $('headline').innerHTML = greeting.headline;
       $('intro').textContent = greeting.intro;
       $('tapHint').textContent = '✦ Tap the star to open your card ✦';
+      // Personalise sender and recipient independently; either name can be supplied alone.
       if (to) {
         $('headline').innerHTML = season === 'boxing' ? 'A Boxing Day surprise<br>for you' : season === 'newyear' ? 'A New Year surprise<br>for you' : season === 'after-newyear' ? 'A little note<br>for you' : 'A Christmas surprise<br>for you';
         $('intro').textContent = to + (season === 'boxing' ? ', I hope you had a wonderful Christmas Day. Here is a little Boxing Day thought for you.' : season === 'newyear' ? ', I hope you had a lovely Christmas. Here is a little New Year wish for you.' : season === 'after-newyear' ? ', I hope you had a lovely Christmas and a wonderful start to the new year.' : ', someone has sent a little Christmas magic your way.');
-        $('cardTitle').textContent = greeting.title.replace('!', ', ' + to + '!');
-        $('signature').textContent = from ? 'With love, ' + from + ' ♡' : 'With love, someone thinking of you ♡';
-        // Keep the pass-it-on form blank so each recipient creates their own greeting.
+        $('cardTo').textContent = 'For ' + to;
+        $('cardTo').hidden = false;
         $('builder').querySelector('h3').textContent = 'Pass the magic on';
-        $('builder').querySelector('p').textContent = 'Make a Christmas card for someone else and keep the festive cheer travelling.';
+        $('builder').querySelector('p').textContent = 'Make a card for someone else and keep the good wishes travelling.';
       }
+      if (from) $('signature').textContent = 'With love, ' + from + ' ♡';
       let opened=false;
       function sprinkle(){
         const layer=$('magicBurst');layer.classList.add('show');
