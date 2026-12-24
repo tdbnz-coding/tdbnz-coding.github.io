@@ -153,8 +153,7 @@
         $('intro').textContent = to + ', someone has sent a little Christmas magic your way.';
         $('cardTitle').textContent = 'Merry Christmas, ' + to + '!';
         $('signature').textContent = from ? 'With love, ' + from + ' ♡' : 'With love, someone thinking of you ♡';
-        $('fromName').value = from;
-        $('toName').value = to;
+        // Keep the pass-it-on form blank so each recipient creates their own greeting.
         $('builder').querySelector('h3').textContent = 'Pass the magic on';
         $('builder').querySelector('p').textContent = 'Make a Christmas card for someone else and keep the festive cheer travelling.';
       }
