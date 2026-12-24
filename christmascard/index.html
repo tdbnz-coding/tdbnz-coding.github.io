@@ -265,8 +265,13 @@
       if (to) {
         $('headline').innerHTML = season === 'boxing' ? 'A Boxing Day surprise<br>for you' : season === 'newyear' ? 'A New Year surprise<br>for you' : season === 'after-newyear' ? 'A little note<br>for you' : 'A Christmas surprise<br>for you';
         $('intro').textContent = to + (season === 'boxing' ? ', I hope you had a wonderful Christmas Day. Here is a little Boxing Day thought for you.' : season === 'newyear' ? ', I hope you had a lovely Christmas. Here is a little New Year wish for you.' : season === 'after-newyear' ? ', I hope you had a lovely Christmas and a wonderful start to the new year.' : ', someone has sent a little Christmas magic your way.');
-        $('cardTo').textContent = 'For ' + to;
-        $('cardTo').hidden = false;
+        if (season === 'christmas') {
+          $('cardTitle').textContent = 'Merry Christmas ' + to + '!';
+          $('cardTo').hidden = true;
+        } else {
+          $('cardTo').textContent = to;
+          $('cardTo').hidden = false;
+        }
         $('builder').querySelector('h3').textContent = 'Pass the magic on';
         $('builder').querySelector('p').textContent = 'Make a card for someone else and keep the good wishes travelling.';
       }
