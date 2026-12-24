@@ -40,8 +40,8 @@
     .card h2{font-size:clamp(1.8rem,5vw,2.7rem);font-weight:400;margin:13px 0;color:var(--gold)}
     .message{font-size:clamp(1.05rem,2.8vw,1.25rem);line-height:1.85;color:#fff9ef;white-space:pre-line}
     .signature{font-style:italic;color:var(--gold);font-size:1.2rem;margin-top:22px}
-    .builder{width:min(100%,570px);margin:25px auto 0;padding:23px;border-radius:18px;background:#061522aa;border:1px solid #ffffff20}
-    .builder h3{font-weight:400;font-size:1.55rem;margin:0 0 8px}
+    .builder{display:none;width:min(100%,570px);margin:25px auto 0;padding:23px;border-radius:18px;background:#061522aa;border:1px solid #ffffff20}
+    .builder.show{display:block;animation:rise 1s ease both}.builder h3{font-weight:400;font-size:1.55rem;margin:0 0 8px}
     .builder p{color:var(--muted);font: .9rem/1.6 Arial,sans-serif;margin:0 0 17px}
     .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     input{width:100%;min-width:0;padding:14px 15px;border-radius:10px;border:1px solid #ffffff35;background:#ffffff10;color:white;font:1rem Arial,sans-serif;outline:none}
@@ -58,7 +58,7 @@
     .share a.copy{background:#f5d98f;color:#18202a;border-color:#f5d98f}
     .note{font: .75rem/1.6 Arial,sans-serif;color:#9eafbd;margin:17px auto 0;max-width:470px}
     footer{position:relative;z-index:1;text-align:center;padding:0 15px 24px;color:#8295a5;font: .72rem Arial,sans-serif}
-    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#f5d98f;color:#15202a;padding:12px 18px;border-radius:99px;font:600 .85rem Arial,sans-serif;transition:.25s;z-index:5;pointer-events:none}
+    .magic-burst{position:fixed;inset:0;z-index:4;pointer-events:none;display:none;overflow:hidden}.magic-burst.show{display:block}.spark{position:absolute;left:50%;top:42%;font-size:clamp(18px,4vw,34px);color:var(--gold);text-shadow:0 0 18px #ffe7a6;animation:burst 1.8s ease-out forwards}@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.5) rotate(160deg)}}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#f5d98f;color:#15202a;padding:12px 18px;border-radius:99px;font:600 .85rem Arial,sans-serif;transition:.25s;z-index:5;pointer-events:none}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     @keyframes sway{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg)}}
     @keyframes twinkle{0%,100%{transform:translateX(-50%) scale(.92);opacity:.8}50%{transform:translateX(-50%) scale(1.12);opacity:1}}
@@ -109,6 +109,7 @@
     </section>
   </main>
   <footer>Made with a little Christmas magic · Merry Christmas 🎄</footer>
+  <div class="magic-burst" id="magicBurst" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status">Link copied!</div>
   <script>
     (() => {
@@ -127,7 +128,25 @@
         $('builder').querySelector('h3').textContent = 'Pass the magic on';
         $('builder').querySelector('p').textContent = 'Make a Christmas card for someone else and keep the festive cheer travelling.';
       }
-      function openCard(){ $('card').classList.add('show'); $('tapHint').textContent='✦ Your Christmas surprise ✦'; $('card').scrollIntoView({behavior:'smooth',block:'center'}); }
+      let opened=false;
+      function sprinkle(){
+        const layer=$('magicBurst');layer.classList.add('show');
+        for(let i=0;i<34;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','✧','❄','★','✨'][i%5];s.style.setProperty('--dx',(Math.random()*innerWidth-innerWidth/2)+'px');s.style.setProperty('--dy',(Math.random()*innerHeight-innerHeight/2)+'px');s.style.animationDelay=(Math.random()*.35)+'s';layer.appendChild(s);setTimeout(()=>s.remove(),2400);}
+        setTimeout(()=>layer.classList.remove('show'),2600);
+      }
+      function openCard(){
+        if(opened)return;opened=true;
+        $('tapHint').textContent='✦ A little magic is on its way… ✦';
+        $('headline').textContent='Just for you…';
+        $('intro').textContent='A little sparkle, a little wonder, and a message made with love.';
+        sprinkle();
+        setTimeout(()=>{
+          $('card').classList.add('show');
+          $('tapHint').textContent='✦ Your Christmas surprise ✦';
+          $('card').scrollIntoView({behavior:'smooth',block:'center'});
+          setTimeout(()=>$('builder').classList.add('show'),1100);
+        },850);
+      }
       $('star').addEventListener('click',openCard);
       $('star').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard();}});
       function makeLink(sender,recipient){
