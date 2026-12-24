@@ -46,7 +46,10 @@
     .light{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffd977;box-shadow:0 0 12px 3px #ffd97799;animation:blink 1.6s infinite alternate}
     .light:nth-child(3n){background:#f28a8f;box-shadow:0 0 12px 3px #f28a8f99;animation-delay:.5s}
     .light:nth-child(3n+1){background:#a8d8c2;box-shadow:0 0 12px 3px #a8d8c299;animation-delay:1s}
-    .tap{font:600 .78rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 18px;animation:pulse 2s infinite}
+    .tap{font:600 .78rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;animation:pulse 2s infinite}
+    .music-toggle{min-height:38px;padding:9px 16px;margin:0 0 18px;border:1px solid #f6d88966;background:#ffffff10;color:var(--cream);font:600 .78rem Arial,sans-serif;box-shadow:none}
+    .music-toggle[aria-pressed="true"]{background:#f6d889;color:#18202a}
+    .music-credit{font: .68rem/1.5 Arial,sans-serif;color:#8295a5;margin:8px auto 0;text-align:center}
     .card{width:min(100%,570px);padding:clamp(23px,5vw,38px);border:1px solid #f6d88955;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff08);box-shadow:0 24px 80px #0005;backdrop-filter:blur(12px);display:none;animation:rise .8s ease both}
     .card.show{display:block}
     .card .ornament{color:var(--gold);font-size:1.4rem;letter-spacing:.5em}
@@ -154,6 +157,10 @@
       </div>
     </div>
     <div class="tap" id="tapHint">✦ Tap the star to open your card ✦</div>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Play Christmas music</button>
+    <audio id="christmasMusic" preload="none" loop>
+      <source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Anonimo_-_We_Wish_You_a_Merry_Christmas.ogg" type="audio/ogg">
+    </audio>
     <section class="card" id="card" aria-live="polite">
       <div class="ornament">✧ ✦ ✧</div>
       <h2 id="cardTitle">Merry Christmas!</h2>
@@ -184,7 +191,7 @@
       <div class="note">Your names are placed in the card link so it can be personalised when opened. This page does not send names to a database.</div>
     </section>
   </main>
-  <footer>Made with a little Christmas magic · Merry Christmas 🎄</footer>
+  <footer>Made with a little Christmas magic · Merry Christmas 🎄<div class="music-credit">Music: “We Wish You a Merry Christmas” · Pracchia-78 · Public domain recording via Wikimedia Commons</div></footer>
   <div class="magic-burst" id="magicBurst" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status">Link copied!</div>
   <script>
@@ -281,6 +288,24 @@
         $('builder').querySelector('p').textContent = 'Make a card for someone else and keep the good wishes travelling.';
       }
       if (from) $('signature').textContent = 'With love, ' + from + ' ♡';
+      const music=$('christmasMusic'),musicToggle=$('musicToggle');
+      async function playMusic(){
+        try {
+          await music.play();
+          musicToggle.textContent='♫ Pause Christmas music';
+          musicToggle.setAttribute('aria-pressed','true');
+        } catch(error) {
+          musicToggle.textContent='♫ Play Christmas music';
+          musicToggle.setAttribute('aria-pressed','false');
+          toast('Tap to play the Christmas music.');
+        }
+      }
+      function pauseMusic(){
+        music.pause();
+        musicToggle.textContent='♫ Play Christmas music';
+        musicToggle.setAttribute('aria-pressed','false');
+      }
+      musicToggle.addEventListener('click',()=>music.paused?playMusic():pauseMusic());
       let opened=false;
       function sprinkle(){
         const layer=$('magicBurst');layer.classList.add('show');
@@ -289,6 +314,7 @@
       }
       function openCard(){
         if(opened)return;opened=true;
+        playMusic();
         $('tapHint').textContent='✦ A little magic is on its way… ✦';
         $('headline').textContent='Just for you…';
         $('intro').textContent='A little sparkle, a little wonder, and a message made with love.';
