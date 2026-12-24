@@ -205,7 +205,7 @@
         $('sms').href='sms:?&body='+encodeURIComponent(message);
         $('copy').dataset.link=link;
         $('share').classList.add('show');
-        setTimeout(copyLink,1000);
+        copyLink();
       });
       async function copyLink(){
         const link=$('copy').dataset.link;
