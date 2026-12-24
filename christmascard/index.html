@@ -168,7 +168,10 @@
         <input id="fromName" maxlength="40" autocomplete="name" placeholder="Your name (from)" aria-label="Your name">
 <label class="field-label" for="toName">Recipient name</label>
         <input id="toName" maxlength="40" placeholder="Their name (to)" aria-label="Recipient's name">
+        <label class="field-label" for="personalMessage">Your personal message (optional)</label>
+        <textarea id="personalMessage" maxlength="500" rows="4" placeholder="Write a heartfelt message for them…" aria-label="Your personal message" style="grid-column:1/-1;width:100%;resize:vertical"></textarea>
       </div>
+      <div class="note" style="margin-top:8px">Up to 500 characters. Leave it blank to use the seasonal greeting.</div>
       <button class="primary" id="makeCard">✨ Create Christmas card</button>
       <div class="note" style="margin-top:10px">Your card link is copied automatically when you create it — just paste it into a message to share!</div>
       <div class="share" id="share">
@@ -189,6 +192,7 @@
       const params = new URLSearchParams(location.search);
       const from = (params.get('from') || '').slice(0,40);
       const to = (params.get('to') || '').slice(0,40);
+      const personalMessage = (params.get('message') || '').slice(0,500);
 
       // Use the visitor's own device calendar (not the server or a fixed timezone).
       const now = new Date();
@@ -257,7 +261,7 @@
       document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', greeting.metaDescription);
       document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', socialImage);
       $('cardTitle').textContent = greeting.title;
-      $('cardMessage').textContent = greeting.message;
+      $('cardMessage').textContent = personalMessage || greeting.message;
       $('headline').innerHTML = greeting.headline;
       $('intro').textContent = greeting.intro;
       $('tapHint').textContent = '✦ Tap the star to open your card ✦';
@@ -297,16 +301,17 @@
       }
       $('star').addEventListener('click',openCard);
       $('star').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard();}});
-      function makeLink(sender,recipient){
+      function makeLink(sender,recipient,customMessage){
         const url=new URL(location.href);url.search='';url.hash='';
         if(sender)url.searchParams.set('from',sender);
         if(recipient)url.searchParams.set('to',recipient);
+        if(customMessage)url.searchParams.set('message',customMessage);
         return url.toString();
       }
       $('makeCard').addEventListener('click',async()=>{
-        const sender=$('fromName').value.trim(),recipient=$('toName').value.trim();
-        if(!sender&&!recipient){$('fromName').focus();toast('Add at least one name first.');return;}
-        const link=makeLink(sender,recipient);
+        const sender=$('fromName').value.trim(),recipient=$('toName').value.trim(),customMessage=$('personalMessage').value.trim().slice(0,500);
+        if(!sender&&!recipient&&!customMessage){$('fromName').focus();toast('Add a name or write a personal message first.');return;}
+        const link=makeLink(sender,recipient,customMessage);
         // Keep the personalised URL as the final, standalone part of each share.
         const message=(recipient?recipient+', ':'')+'I have sent you a little Christmas surprise. Open your card: '+link;
         $('wa').href='https://wa.me/?text='+encodeURIComponent(message);
