@@ -238,12 +238,24 @@
         }
       };
       const greeting = seasonalCopy[season];
+      const socialImages = {
+        christmas: 'https://img.magnific.com/free-vector/hand-drawn-christmas-wishes-lettering-collection_23-2149725762.jpg',
+        boxing: 'https://eat2explore.com/cdn/shop/articles/what-is-boxing-day-the-uks-tradition-of-food-family-fun-4022191.png',
+        newyear: 'https://i.postimg.cc/0QJtJR5W/image.png',
+        'after-newyear': 'https://i.postimg.cc/0QJtJR5W/image.png'
+      };
+      const socialImage = socialImages[season];
       document.title = greeting.metaTitle;
       document.querySelector('meta[name="description"]')?.setAttribute('content', greeting.metaDescription);
       document.querySelector('meta[property="og:title"]')?.setAttribute('content', greeting.metaTitle);
       document.querySelector('meta[property="og:description"]')?.setAttribute('content', greeting.metaDescription);
+      document.querySelector('meta[property="og:image"]')?.setAttribute('content', socialImage);
+      document.querySelector('meta[property="og:image:secure_url"]')?.setAttribute('content', socialImage);
+      document.querySelector('meta[property="og:image:type"]')?.setAttribute('content', season === 'christmas' ? 'image/jpeg' : 'image/png');
+      document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', season === 'boxing' ? 'Boxing Day food, family and fun' : season === 'christmas' ? 'Hand-drawn Christmas wishes lettering illustration' : 'New Year celebration greeting image');
       document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', greeting.metaTitle);
       document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', greeting.metaDescription);
+      document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', socialImage);
       $('cardTitle').textContent = greeting.title;
       $('cardMessage').textContent = greeting.message;
       $('headline').innerHTML = greeting.headline;
