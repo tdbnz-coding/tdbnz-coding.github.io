@@ -189,11 +189,70 @@
       const params = new URLSearchParams(location.search);
       const from = (params.get('from') || '').slice(0,40);
       const to = (params.get('to') || '').slice(0,40);
-      const safe = value => value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+      // Use the visitor's own device calendar (not the server or a fixed timezone).
+      const now = new Date();
+      const month = now.getMonth(); // 0 = January, 11 = December
+      const day = now.getDate();
+      let season = 'christmas';
+      if (month === 11 && day === 26) season = 'boxing';
+      else if ((month === 11 && day > 26) || (month === 0 && day <= 7)) season = 'newyear';
+      else if (month === 0 && day > 7) season = 'after-newyear';
+
+      const seasonalCopy = {
+        christmas: {
+          title: 'Merry Christmas!',
+          headline: 'A Little Christmas<br>Magic',
+          intro: 'A little surprise is waiting beneath the stars. Take a moment, make a wish, and let the magic begin.',
+          message: 'May your Christmas be filled with warmth, laughter, and the people who make life special. May the year ahead bring fresh hope, beautiful moments, and plenty of reasons to smile.',
+          hint: '✦ Your Christmas surprise ✦',
+          metaTitle: 'A Little Christmas Magic',
+          metaDescription: 'A little Christmas magic, made just for you. Open your card and share a little joy.'
+        },
+        boxing: {
+          title: 'Happy Boxing Day!',
+          headline: 'A Little More<br>Christmas Magic',
+          intro: 'The celebrations can continue. There is still a little festive magic waiting just for you.',
+          message: 'I hope you had a wonderful Christmas Day, filled with happiness, good company and special moments. I hope you are enjoying a relaxing Boxing Day and making the most of the festive break.',
+          hint: '✦ Your Boxing Day surprise ✦',
+          metaTitle: 'A Little Boxing Day Surprise',
+          metaDescription: 'I hope you had a wonderful Christmas Day. Open a little Boxing Day message, made just for you.'
+        },
+        newyear: {
+          title: 'A Happy New Year!',
+          headline: 'A Little New Year<br>Magic',
+          intro: 'Christmas may have passed, but a little thoughtfulness and magic are always worth sharing.',
+          message: 'I hope you had a lovely Christmas. As a new year begins, I am wishing you happiness, good health, fresh opportunities and plenty of moments that make you smile. May the year ahead be a truly good one.',
+          hint: '✦ Your New Year surprise ✦',
+          metaTitle: 'A Little New Year Surprise',
+          metaDescription: 'A warm New Year wish, made just for you. Open your card and start the year with a little joy.'
+        },
+        'after-newyear': {
+          title: 'A Little Note for You',
+          headline: 'A Little Thought<br>Just for You',
+          intro: 'The festive season may be behind us, but it is never too late to send a little happiness.',
+          message: 'I hope you had a lovely Christmas and a wonderful start to the new year. Wishing you plenty of happiness, laughter and special moments in the months ahead.',
+          hint: '✦ A little surprise for you ✦',
+          metaTitle: 'A Little Note for You',
+          metaDescription: 'A little message to brighten your day and wish you all the best for the year ahead.'
+        }
+      };
+      const greeting = seasonalCopy[season];
+      document.title = greeting.metaTitle;
+      document.querySelector('meta[name="description"]')?.setAttribute('content', greeting.metaDescription);
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content', greeting.metaTitle);
+      document.querySelector('meta[property="og:description"]')?.setAttribute('content', greeting.metaDescription);
+      document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', greeting.metaTitle);
+      document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', greeting.metaDescription);
+      $('cardTitle').textContent = greeting.title;
+      $('cardMessage').textContent = greeting.message;
+      $('headline').innerHTML = greeting.headline;
+      $('intro').textContent = greeting.intro;
+      $('tapHint').textContent = '✦ Tap the star to open your card ✦';
       if (to) {
-        $('headline').innerHTML = 'A Christmas surprise<br>for you';
-        $('intro').textContent = to + ', someone has sent a little Christmas magic your way.';
-        $('cardTitle').textContent = 'Merry Christmas, ' + to + '!';
+        $('headline').innerHTML = season === 'boxing' ? 'A Boxing Day surprise<br>for you' : season === 'newyear' ? 'A New Year surprise<br>for you' : season === 'after-newyear' ? 'A little note<br>for you' : 'A Christmas surprise<br>for you';
+        $('intro').textContent = to + (season === 'boxing' ? ', I hope you had a wonderful Christmas Day. Here is a little Boxing Day thought for you.' : season === 'newyear' ? ', I hope you had a lovely Christmas. Here is a little New Year wish for you.' : season === 'after-newyear' ? ', I hope you had a lovely Christmas and a wonderful start to the new year.' : ', someone has sent a little Christmas magic your way.');
+        $('cardTitle').textContent = greeting.title.replace('!', ', ' + to + '!');
         $('signature').textContent = from ? 'With love, ' + from + ' ♡' : 'With love, someone thinking of you ♡';
         // Keep the pass-it-on form blank so each recipient creates their own greeting.
         $('builder').querySelector('h3').textContent = 'Pass the magic on';
@@ -213,7 +272,7 @@
         sprinkle();
         setTimeout(()=>{
           $('card').classList.add('show');
-          $('tapHint').textContent='✦ Your Christmas surprise ✦';
+          $('tapHint').textContent=greeting.hint;
           $('card').scrollIntoView({behavior:'smooth',block:'center'});
           setTimeout(()=>$('builder').classList.add('show'),1100);
         },850);
