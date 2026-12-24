@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#1b4550"/><stop offset="1" stop-color="#06111f"/></radialGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#d7a64b"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="600" cy="280" r="250" fill="#d7a64b" opacity=".07"/>
+<g fill="#fff" opacity=".75"><circle cx="120" cy="100" r="3"/><circle cx="260" cy="220" r="2"/><circle cx="1020" cy="110" r="3"/><circle cx="940" cy="330" r="2"/><circle cx="180" cy="480" r="2"/><circle cx="1080" cy="510" r="3"/><circle cx="770" cy="75" r="2"/><circle cx="430" cy="520" r="3"/></g>
+<g transform="translate(600 280)">
+ <path d="M0 -170 L-42 -88 L-23 -88 L-73 -10 L-45 -10 L-108 88 L108 88 L45 -10 L73 -10 L23 -88 L42 -88 Z" fill="#17664f" stroke="#69b99b" stroke-opacity=".35" stroke-width="4"/>
+ <rect x="-17" y="88" width="34" height="54" rx="4" fill="#8a5838"/>
+ <path d="M0 -215 L12 -188 L41 -186 L19 -167 L25 -139 L0 -153 L-25 -139 L-19 -167 L-41 -186 L-12 -188 Z" fill="url(#gold)" filter="url(#glow)"/>
+ <g fill="#f6d889" filter="url(#glow)"><circle cx="-35" cy="-55" r="8"/><circle cx="35" cy="-35" r="8"/><circle cx="-55" cy="35" r="8"/><circle cx="48" cy="48" r="8"/><circle cx="0" cy="10" r="8"/></g>
+</g>
+<text x="600" y="490" text-anchor="middle" fill="#f6d889" font-family="Georgia,serif" font-size="62">A Little Christmas Magic</text>
+<text x="600" y="545" text-anchor="middle" fill="#d2dde5" font-family="Arial,sans-serif" font-size="25" letter-spacing="5">OPEN A LITTLE SURPRISE · SHARE THE JOY</text>
+</svg>
