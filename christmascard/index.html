@@ -345,7 +345,18 @@
       }
       function openCard(){
         if(opened)return;opened=true;
-        playMusic();
+        // Start audio synchronously inside the star's user-gesture handler.
+        // Do not wait for the envelope animation or any timeout.
+        const musicStart=music.play();
+        if(musicStart && typeof musicStart.then==='function'){
+          musicStart.then(()=>{
+            musicToggle.textContent='♫ Pause Christmas music';
+            musicToggle.setAttribute('aria-pressed','true');
+          }).catch(()=>{
+            musicToggle.textContent='♫ Play Christmas music';
+            musicToggle.setAttribute('aria-pressed','false');
+          });
+        }
         $('tapHint').textContent='✦ A little surprise has arrived ✦';
         $('headline').textContent='Just for you…';
         $('intro').textContent='Someone has sent you a little note. Open the envelope to discover what is inside.';
