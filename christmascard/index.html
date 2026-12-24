@@ -108,8 +108,9 @@
       .eyebrow{font-size:.66rem;letter-spacing:.2em;margin:8px 0 12px}
       h1{font-size:clamp(2.15rem,10vw,3.2rem);overflow-wrap:anywhere}
       .sub{font-size:1rem;line-height:1.55;margin:13px auto 8px}
-      .scene{height:300px;width:100%;max-width:350px;margin-bottom:0}
-      .tree{--tree-scale:.86}
+      .scene{height:300px;width:100vw;max-width:none;margin:0 calc(50% - 50vw) 0;display:grid;place-items:center;justify-self:center;left:0;transform:none}
+      .tree{--tree-scale:.86;margin-inline:auto;left:0}
+
       .star{width:60px;height:60px;font-size:46px}
       .tap{font-size:.72rem;margin:0 0 15px}
       .card{padding:24px 19px;border-radius:18px}
@@ -123,8 +124,8 @@
       footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
     }
     @media(max-width:360px){
-      .scene{height:270px}
-      .tree{--tree-scale:.78}
+      .scene{height:270px;width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+      .tree{--tree-scale:.78;margin-inline:auto;left:0}
       .card h2{font-size:1.7rem}
       .share a{flex-basis:100%}
     }
