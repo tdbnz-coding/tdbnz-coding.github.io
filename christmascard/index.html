@@ -67,7 +67,7 @@
     .envelope-trigger.opening .env-seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
     .envelope-trigger.opening{pointer-events:none}
     .envelope-caption{color:var(--gold);font:600 .78rem/1.5 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0;animation:pulse 2s infinite}
-    .envelope-wrap.dismissed{opacity:0;transform:translateY(-15px);transition:opacity .35s,transform .35s}
+    .envelope-wrap.dismissed{opacity:0;transform:translateY(-15px);height:0;margin:0;overflow:hidden;pointer-events:none;transition:opacity .35s,transform .35s,height .35s,margin .35s}
     .card{width:min(100%,570px);padding:clamp(23px,5vw,38px);border:1px solid #f6d88955;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff08);box-shadow:0 24px 80px #0005;backdrop-filter:blur(12px);display:none;animation:rise .8s ease both}
     .card.show{display:block}
     .card .ornament{color:var(--gold);font-size:1.4rem;letter-spacing:.5em}
@@ -165,7 +165,7 @@
     <div class="eyebrow">A little festive wonder</div>
     <h1 id="headline">A Little Christmas<br>Magic</h1>
     <p class="sub" id="intro">A little surprise is waiting beneath the stars. Take a moment, make a wish, and let the magic begin.</p>
-    <div class="scene" aria-label="An animated Christmas tree">
+    <div class="scene" id="scene" aria-label="An animated Christmas tree">
       <div class="tree">
         <div class="star" id="star" role="button" tabindex="0" aria-label="Tap the star to open your Christmas card">★</div>
         <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div>
