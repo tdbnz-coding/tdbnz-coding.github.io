@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#071526">
   <meta name="description" content="A little Christmas magic, made just for you. Open your card and share a little joy.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="A little Christmas magic 🎄">
+  <meta property="og:title" content="A Little Christmas Magic">
   <meta property="og:description" content="Someone has made a Christmas card just for you. Open it to see your surprise.">
   <meta property="og:url" content="https://tdbnz-coding.github.io/christmascard/">
   <meta property="og:image" content="https://img.magnific.com/free-vector/hand-drawn-christmas-wishes-lettering-collection_23-2149725762.jpg">
@@ -16,10 +16,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Hand-drawn Christmas wishes lettering illustration">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="A Little Christmas Magic 🎄">
+  <meta name="twitter:title" content="A Little Christmas Magic">
   <meta name="twitter:description" content="Someone has made a Christmas card just for you. Open it to see your surprise.">
   <meta name="twitter:image" content="https://img.magnific.com/free-vector/hand-drawn-christmas-wishes-lettering-collection_23-2149725762.jpg">
-  <title>A Little Christmas Magic 🎄</title>
+  <title>A Little Christmas Magic</title>
   <style>
     :root{color-scheme:dark;--gold:#f6d889;--cream:#fff7e8;--muted:#c4d0dc;--red:#d85b65;--green:#69b99b}
     *{box-sizing:border-box}
@@ -220,7 +220,7 @@
         const sender=$('fromName').value.trim(),recipient=$('toName').value.trim();
         if(!sender&&!recipient){$('fromName').focus();toast('Add at least one name first.');return;}
         const link=makeLink(sender,recipient);
-        const message=(recipient?recipient+', ':'')+'I made you a little Christmas surprise 🎄 Open your card: '+link;
+        const message=(recipient?recipient+', ':'')+'I made you a little Christmas surprise. Open your card: '+link;
         $('wa').href='https://wa.me/?text='+encodeURIComponent(message);
         $('fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link);
         $('sms').href='sms:?&body='+encodeURIComponent(message);
