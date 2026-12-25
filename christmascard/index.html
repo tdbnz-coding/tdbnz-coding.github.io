@@ -175,6 +175,11 @@
       </div>
     </div>
     <div class="tap" id="tapHint">✦ Tap the star to open your card ✦</div>
+    <section id="countdownPanel" hidden style="max-width:560px;margin:30px auto;padding:28px 22px;border:1px solid rgba(242,223,116,.35);border-radius:22px;background:rgba(255,255,255,.07);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.2)">
+      <div style="font-size:2.4rem" aria-hidden="true">🎅</div><h2 style="margin:10px 0;color:#f2df74">Christmas magic returns soon</h2>
+      <p style="margin:0 0 18px">The greeting-card workshop is taking a little break. Come back on 1 December to create and open your Christmas cards.</p>
+      <div id="christmasCountdown" style="font-size:clamp(1.5rem,5vw,2.4rem);font-weight:700;letter-spacing:.04em;color:#fff">Counting down…</div>
+      <p style="margin:12px 0 0;font-size:.9rem;opacity:.8">Until the Christmas card experience returns</p></section>
     <div class="envelope-wrap" id="envelopeWrap">
       <button class="envelope-trigger" id="envelopeTrigger" type="button" aria-label="Open your sealed Christmas envelope">
         <span class="envelope" aria-hidden="true">
@@ -236,10 +241,10 @@
       const now = new Date();
       const month = now.getMonth(); // 0 = January, 11 = December
       const day = now.getDate();
-      let season = 'christmas';
-      if (month === 11 && day === 26) season = 'boxing';
-      else if ((month === 11 && day > 26) || (month === 0 && day <= 7)) season = 'newyear';
-      else if (month === 0 && day > 7) season = 'after-newyear';
+      let season = 'countdown';
+      if (month === 11 && day >= 1 && day <= 25) season = 'christmas';
+      else if (month === 11 && day === 26) season = 'boxing';
+      else if ((month === 11 && day >= 27) || (month === 0 && day <= 14)) season = 'newyear';
 
       const seasonalCopy = {
         christmas: {
@@ -253,9 +258,9 @@
         },
         boxing: {
           title: 'Happy Boxing Day!',
-          headline: 'A Little More<br>Christmas Magic',
-          intro: 'The celebrations can continue. There is still a little festive magic waiting just for you.',
-          message: 'I hope you had a wonderful Christmas Day, filled with happiness, good company and special moments. I hope you are enjoying a relaxing Boxing Day and making the most of the festive break.',
+          headline: 'A Boxing Day<br>surprise',
+          intro: 'Wishing you a relaxing Boxing Day, with time to unwind and enjoy the day.',
+          message: 'I hope you are having a lovely Boxing Day. Wishing you a peaceful day, good company and a chance to enjoy the festive break.',
           hint: '✦ Your Boxing Day surprise ✦',
           metaTitle: 'A Little Boxing Day Surprise',
           metaDescription: 'I hope you had a wonderful Christmas Day. Open a little Boxing Day message, made just for you.'
@@ -263,24 +268,34 @@
         newyear: {
           title: 'A Happy New Year!',
           headline: 'A Little New Year<br>Magic',
-          intro: 'Christmas may have passed, but a little thoughtfulness and magic are always worth sharing.',
-          message: 'I hope you had a lovely Christmas. As a new year begins, I am wishing you happiness, good health, fresh opportunities and plenty of moments that make you smile. May the year ahead be a truly good one.',
+          intro: 'A fresh year brings new possibilities. Here is a little wish to help you start it well.',
+          message: 'Wishing you happiness, good health, fresh opportunities and plenty of moments that make you smile. May the year ahead be a truly good one.',
           hint: '✦ Your New Year surprise ✦',
           metaTitle: 'A Little New Year Surprise',
           metaDescription: 'A warm New Year wish, made just for you. Open your card and start the year with a little joy.'
         },
-        'after-newyear': {
-          title: 'A Little Note for You',
-          headline: 'A Little Thought<br>Just for You',
-          intro: 'The festive season may be behind us, but it is never too late to send a little happiness.',
-          message: 'I hope you had a lovely Christmas and a wonderful start to the new year. Wishing you plenty of happiness, laughter and special moments in the months ahead.',
-          hint: '✦ A little surprise for you ✦',
-          metaTitle: 'A Little Note for You',
-          metaDescription: 'A little message to brighten your day and wish you all the best for the year ahead.'
+        countdown: {
+          title: 'Christmas is on its way',
+          headline: 'A Little Christmas<br>Magic Is Coming',
+          intro: 'The card-making experience is resting for now. It will return on 1 December.',
+          message: 'Come back on 1 December to send a little festive magic.',
+          hint: 'Christmas cards return on 1 December',
+          metaTitle: 'Christmas Countdown',
+          metaDescription: 'The Christmas card experience returns on 1 December. See you then!'
         }
       };
       const greeting = seasonalCopy[season];
-      const cardType = season === 'christmas' ? 'Christmas' : season === 'boxing' ? 'Boxing Day' : 'New Year';
+      if (season === 'countdown') {
+        ['scene','tapHint','envelopeWrap','musicToggle','christmasMusic','card','builder'].forEach(id => { const el=$(id); if(el) el.hidden=true; });
+        $('countdownPanel').hidden=false;
+        $('headline').textContent='Christmas magic returns soon';
+        $('intro').textContent='We are taking a little seasonal break. The card-making experience will open again on 1 December.';
+        document.querySelector('footer').innerHTML='See you on 1 December 🎄';
+        const target=new Date(now.getFullYear(),11,1);
+        const tick=()=>{const ms=Math.max(0,target.getTime()-Date.now());const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);$('christmasCountdown').textContent=d+' days · '+h+' hours · '+m+' minutes';};
+        tick();setInterval(tick,60000);
+      }
+      const cardType = season === 'christmas' ? 'Christmas' : season === 'boxing' ? 'Boxing Day' : season === 'newyear' ? 'New Year' : 'Christmas';
       $('builder').querySelector('h3').textContent = 'Send a little ' + (season === 'boxing' ? 'Boxing Day' : season === 'christmas' ? 'Christmas' : 'New Year') + ' magic';
       $('builder').querySelector('p').textContent = 'Create your own ' + cardType + ' card for someone special. Add your names and share the surprise.';
       $('makeCard').textContent = '✨ Create ' + cardType + ' card';
@@ -290,7 +305,7 @@
         newyear: 'https://i.postimg.cc/0QJtJR5W/image.png',
         'after-newyear': 'https://i.postimg.cc/0QJtJR5W/image.png'
       };
-      const socialImage = socialImages[season];
+      const socialImage = socialImages[season] || socialImages.christmas;
       document.title = greeting.metaTitle;
       document.querySelector('meta[name="description"]')?.setAttribute('content', greeting.metaDescription);
       document.querySelector('meta[property="og:title"]')?.setAttribute('content', greeting.metaTitle);
@@ -298,7 +313,7 @@
       document.querySelector('meta[property="og:image"]')?.setAttribute('content', socialImage);
       document.querySelector('meta[property="og:image:secure_url"]')?.setAttribute('content', socialImage);
       document.querySelector('meta[property="og:image:type"]')?.setAttribute('content', season === 'christmas' ? 'image/jpeg' : 'image/png');
-      document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', season === 'boxing' ? 'Boxing Day food, family and fun' : season === 'christmas' ? 'Hand-drawn Christmas wishes lettering illustration' : 'New Year celebration greeting image');
+      document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', season === 'boxing' ? 'Boxing Day celebration' : season === 'christmas' ? 'Hand-drawn Christmas wishes lettering illustration' : 'New Year celebration greeting image');
       document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', greeting.metaTitle);
       document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', greeting.metaDescription);
       document.querySelector('meta[name="twitter:image"]')?.setAttribute('content', socialImage);
@@ -309,7 +324,7 @@
       $('tapHint').textContent = '✦ Tap the star to open your card ✦';
       // Personalise sender and recipient independently; either name can be supplied alone.
       if (to) {
-        $('headline').innerHTML = season === 'boxing' ? 'A Boxing Day surprise<br>for you' : season === 'newyear' ? 'A New Year surprise<br>for you' : season === 'after-newyear' ? 'A little note<br>for you' : 'A Christmas surprise<br>for you';
+        $('headline').innerHTML = season === 'boxing' ? 'A Boxing Day surprise<br>for you' : season === 'newyear' ? 'A New Year surprise<br>for you' : season === 'countdown' ? 'Christmas magic<br>returns soon' : 'A Christmas surprise<br>for you';
         $('intro').textContent = to + (season === 'boxing' ? ', I hope you had a wonderful Christmas Day. Here is a little Boxing Day thought for you.' : season === 'newyear' ? ', I hope you had a lovely Christmas. Here is a little New Year wish for you.' : season === 'after-newyear' ? ', I hope you had a lovely Christmas and a wonderful start to the new year.' : ', someone has sent a little Christmas magic your way.');
         if (season === 'christmas') {
           $('cardTitle').textContent = 'Merry Christmas ' + to + '!';
