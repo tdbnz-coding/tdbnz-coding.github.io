@@ -280,6 +280,10 @@
         }
       };
       const greeting = seasonalCopy[season];
+      const cardType = season === 'christmas' ? 'Christmas' : season === 'boxing' ? 'Boxing Day' : 'New Year';
+      $('builder').querySelector('h3').textContent = 'Send a little ' + (season === 'boxing' ? 'Boxing Day' : season === 'christmas' ? 'Christmas' : 'New Year') + ' magic';
+      $('builder').querySelector('p').textContent = 'Create your own ' + cardType + ' card for someone special. Add your names and share the surprise.';
+      $('makeCard').textContent = '✨ Create ' + cardType + ' card';
       const socialImages = {
         christmas: 'https://img.magnific.com/free-vector/hand-drawn-christmas-wishes-lettering-collection_23-2149725762.jpg',
         boxing: 'https://eat2explore.com/cdn/shop/articles/what-is-boxing-day-the-uks-tradition-of-food-family-fun-4022191.png',
@@ -395,7 +399,7 @@
         if(!sender&&!recipient&&!customMessage){$('fromName').focus();toast('Add a name or write a personal message first.');return;}
         const link=makeLink(sender,recipient,customMessage);
         // Keep the personalised URL as the final, standalone part of each share.
-        const message=(recipient?recipient+', ':'')+'I have sent you a little Christmas surprise. Open your card: '+link;
+        const message=(recipient?recipient+', ':'')+'I have sent you a little '+cardType+' surprise. Open your card: '+link;
         $('wa').href='https://wa.me/?text='+encodeURIComponent(message);
         $('fb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(link);
         $('sms').href='sms:?&body='+encodeURIComponent(message);
