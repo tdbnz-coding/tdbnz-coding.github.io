@@ -1,5 +1,5 @@
 #EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/refs/heads/master/nzau/epg.xml.gz"
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/pTmm8hrS/images-q-tbn-ANd9Gc-SKc-CBnc-p8z-Zw-F9ekl-Aho-Hf0w40n-Oo-D6m-OVXNO6t-XFe-A-s-10.jpg" group-title="@ - Updated 08/08/26 - 12:30pm",Updated 29/12/2026
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/pTmm8hrS/images-q-tbn-ANd9Gc-SKc-CBnc-p8z-Zw-F9ekl-Aho-Hf0w40n-Oo-D6m-OVXNO6t-XFe-A-s-10.jpg" group-title="@ - Updated 29/12/2026 - 3:14pm",Updated 29/12/2026
 https://i.mjh.nz/.r/ch200.m3u8
 #EXTINF:-1 tvg-id="mjh-seven-ade" tvg-logo="https://i.mjh.nz/.images/auto-seven-ade-9608a4.png" group-title="Australia - Adelaide 🇦🇺*" channel-id="mjh-seven-ade" tvg-chno="71",Seven
 #EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
@@ -1009,118 +1009,163 @@ https://jmp2.uk/plu-5f4d878d3d19b30007d2e782.m3u8
 https://jmp2.uk/plu-5db0ad56edc89300090d2ebb.m3u8
 #EXTINF:-1 tvg-name="Magnificent Movies Network" tvg-logo="https://i.postimg.cc/Yj1Ws7qN/image.png" group-title="Movies 🎬",Magnificent Movies Network
 https://mmn1-301f.kxcdn.com/hls/MMN-HLS.m3u8
-#EXTINF:-1 tvg-id="mjh-al-jazeera" tvg-logo="https://i.mjh.nz/.images/al-jazeera.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-al-jazeera" tvg-chno="20",Al Jazeera
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-al-jazeera" tvg-logo="https://i.mjh.nz/.images/al-jazeera.png" group-title="New Zealand 🇳🇿" channel-id="mjh-al-jazeera" tvg-chno="20",Al Jazeera
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/al-jazeera.m3u8
-#EXTINF:-1 tvg-id="mjh-sky-fast3" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/5Z2Ys82fuOd44NeA08xHcn/d5a345204a1bee6ff31f52bc85b0b593/Logo.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-sky-fast3",Below Deck Vault
-#EXTVLCOPT:http-user-agent=otg/1.5.1
+#EXTINF:-1 tvg-id="mjh-sky-fast3" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/5Z2Ys82fuOd44NeA08xHcn/d5a345204a1bee6ff31f52bc85b0b593/Logo.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-fast3",Below Deck Vault
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/sky-fast3.m3u8
-#EXTINF:-1 tvg-id="mjh-mood-1286" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1744244778333.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-mood-1286",Big Rig
-#EXTVLCOPT:http-user-agent=otg/1.5.1
-#EXTVLCOPT:http-referrer=
-https://i.mjh.nz/.r/mood-1286.m3u8
-#EXTINF:-1 tvg-id="mjh-bravo" tvg-logo="https://i.mjh.nz/.images/bravo.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-bravo" tvg-chno="4",Bravo
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-bravo" tvg-logo="https://i.mjh.nz/.images/bravo.png" group-title="New Zealand 🇳🇿" channel-id="mjh-bravo" tvg-chno="4",Bravo
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/bravo.m3u8
-#EXTINF:-1 tvg-id="mjh-bravo-plus1" tvg-logo="https://i.mjh.nz/.images/bravo-plus1.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-bravo-plus1" tvg-chno="14",Bravo PLUS 1
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-bravo-plus1" tvg-logo="https://i.mjh.nz/.images/bravo-plus1.png" group-title="New Zealand 🇳🇿" channel-id="mjh-bravo-plus1" tvg-chno="14",Bravo PLUS 1
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/bravo-plus1.m3u8
-#EXTINF:-1 tvg-id="mjh-ch200" tvg-logo="https://i.mjh.nz/.images/ch200.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-ch200" tvg-chno="200",CH200
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-ch200" tvg-logo="https://i.mjh.nz/.images/ch200.png" group-title="New Zealand 🇳🇿" channel-id="mjh-ch200" tvg-chno="200",CH200
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/ch200.m3u8
-#EXTINF:-1 tvg-id="mjh-sky-fast2" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/4sdV9uGhLQRMYrBdMtGTNs/15a364e6a26ee48cff2979fa9f90bf51/Logo_-_default.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-sky-fast2",Deadliest Catch
-#EXTVLCOPT:http-user-agent=otg/1.5.1
+#EXTINF:-1 tvg-id="mjh-sky-ptcn" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/5xPXSNCtJNBngNLKZBGLXU/d3fa23fd249dd7c195fe69df9a49961a/Logo_Images_-_default.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-ptcn",CNN Headlines International
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
-https://i.mjh.nz/.r/sky-fast2.m3u8
-#EXTINF:-1 tvg-id="mjh-eden" tvg-logo="https://i.mjh.nz/.images/eden.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-eden" tvg-chno="18",eden
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+https://i.mjh.nz/.r/sky-ptcn.m3u8
+#EXTINF:-1 tvg-id="mjh-tvnz-duke" tvg-logo="https://i.mjh.nz/.images/tvnz-duke.png" group-title="New Zealand 🇳🇿" channel-id="mjh-tvnz-duke" tvg-chno="6",DUKE
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
+#KODIPROP:inputstream.adaptive.license_key=https://c.mjh.nz/tvnz-duke-wv
+https://i.mjh.nz/.r/tvnz-duke.mpd
+#EXTINF:-1 tvg-id="mjh-eden" tvg-logo="https://i.mjh.nz/.images/eden.png" group-title="New Zealand 🇳🇿" channel-id="mjh-eden" tvg-chno="18",eden
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/eden.m3u8
-#EXTINF:-1 tvg-id="mjh-firstlight" tvg-logo="https://i.mjh.nz/.images/firstlight.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-firstlight" tvg-chno="26",Firstlight
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-firstlight" tvg-logo="https://i.mjh.nz/.images/firstlight.png" group-title="New Zealand 🇳🇿" channel-id="mjh-firstlight" tvg-chno="26",Firstlight
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/firstlight.m3u8
-#EXTINF:-1 tvg-id="mjh-hope-channel" tvg-logo="https://i.mjh.nz/.images/hope-channel.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-hope-channel" tvg-chno="27",Hope Channel
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-sky-hgtv" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/7ln9bxKLUYx7i79iVBSREP/3728559763d31ce1a9484fb68db96ddc/Logo_Images_-_default.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-hgtv" tvg-chno="19",HGTV
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+https://i.mjh.nz/.r/sky-hgtv.m3u8
+#EXTINF:-1 tvg-id="mjh-hope-channel" tvg-logo="https://i.mjh.nz/.images/hope-channel.png" group-title="New Zealand 🇳🇿" channel-id="mjh-hope-channel" tvg-chno="27",Hope Channel
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/hope-channel.m3u8
-#EXTINF:-1 tvg-id="mjh-mood-1289" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1762940270646.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-mood-1289",J2
-#EXTVLCOPT:http-user-agent=otg/1.5.1
+#EXTINF:-1 tvg-id="mjh-mood-1289" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1762940270646.png" group-title="New Zealand 🇳🇿" channel-id="mjh-mood-1289",J2 (TV)
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/mood-1289.m3u8
-#EXTINF:-1 tvg-id="mjh-mood-1290" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1744244355255.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-mood-1290",JuiceTV
-#EXTVLCOPT:http-user-agent=otg/1.5.1
+#EXTINF:-1 tvg-id="mjh-mood-1290" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1744244355255.png" group-title="New Zealand 🇳🇿" channel-id="mjh-mood-1290" tvg-chno="38",Juice (TV)
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/mood-1290.m3u8
-#EXTINF:-1 tvg-id="mjh-mood-1290" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1744244355255.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-mood-1290",JuiceTV (2) -Direct
-#EXTVLCOPT:http-user-agent=otg/1.5.1
-#EXTVLCOPT:http-referrer=
-https://gizmo2.cloudserver.nz/hls/Juice.m3u8
-#EXTINF:-1 tvg-id="mjh-mood-1288" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1744280017572.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-mood-1288",Melo
-#EXTVLCOPT:http-user-agent=otg/1.5.1
+#EXTINF:-1 tvg-id="mjh-mood-1288" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1796523107944261647.png" group-title="New Zealand 🇳🇿" channel-id="mjh-mood-1288",Melo (TV)
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/mood-1288.m3u8
-#EXTINF:-1 tvg-id="mjh-sky-fast1" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/laHWrOWVIUsYpUq2F7y0r/900f30b379ffadcdd49ea43ff83dc3d9/Logo_Images_-_default.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-sky-fast1",Motorheads
-#EXTVLCOPT:http-user-agent=otg/1.5.1
+#EXTINF:-1 tvg-id="mjh-sky-ptms" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/4mdrvR6alGKw4BOn2sOnso/efe1f352f9ac767b86ed3ca3a1af2b62/Logo_Images_default.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-ptms",MovieSphere
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
-https://i.mjh.nz/.r/sky-fast1.m3u8
-#EXTINF:-1 tvg-id="mjh-sky-fast5" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/6fSJzwOG5r7dfPc2uP4n7m/1e3923f6869c29300e3d76597c341282/Logo_Images_-_default.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-sky-fast5",Paranormal
-#EXTVLCOPT:http-user-agent=otg/1.5.1
+https://i.mjh.nz/.r/sky-ptms.m3u8
+#EXTINF:-1 tvg-id="mjh-sky-ptmb" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/7IE0yWc4kkOAOZD1Y2w9x6/c950f41e60d2d136c3a3bb4f6dd281f6/Logo_Images_-_default.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-ptmb",MythBusters
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
-https://i.mjh.nz/.r/sky-fast5.m3u8
-#EXTINF:-1 tvg-id="mjh-parliament-tv" tvg-logo="https://i.mjh.nz/.images/parliament-tv.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-parliament-tv" tvg-chno="31",Parliament TV
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+https://i.mjh.nz/.r/sky-ptmb.m3u8
+#EXTINF:-1 tvg-id="mjh-parliament-tv" tvg-logo="https://i.mjh.nz/.images/parliament-tv.png" group-title="New Zealand 🇳🇿" channel-id="mjh-parliament-tv" tvg-chno="31",Parliament TV
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/parliament-tv.m3u8
-#EXTINF:-1 tvg-id="mjh-rush-nz" tvg-logo="https://i.mjh.nz/.images/rush-nz.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-rush-nz" tvg-chno="9",RUSH
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-rush-nz" tvg-logo="https://i.mjh.nz/.images/rush-nz.png" group-title="New Zealand 🇳🇿" channel-id="mjh-rush-nz" tvg-chno="9",RUSH
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/rush-nz.m3u8
-#EXTINF:-1 tvg-id="mjh-shine-tv" tvg-logo="https://i.mjh.nz/.images/shine-tv.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-shine-tv" tvg-chno="25",Shine TV
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-shine-tv" tvg-logo="https://i.mjh.nz/.images/shine-tv.png" group-title="New Zealand 🇳🇿" channel-id="mjh-shine-tv" tvg-chno="25",Shine TV
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
-https://i.mjh.nz/.r/shine-tv.m3u8
-#EXTINF:-1 tvg-id="mjh-prime" tvg-logo="https://i.mjh.nz/.images/sky-open.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-prime" tvg-chno="8",Sky Open
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+https://c.mjh.nz/shine-tv.m3u8
+#EXTINF:-1 tvg-id="mjh-prime" tvg-logo="https://i.mjh.nz/.images/sky-open.png" group-title="New Zealand 🇳🇿" channel-id="mjh-prime" tvg-chno="8",Sky Open
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/prime.m3u8
-#EXTINF:-1 tvg-id="mjh-te-reo" tvg-logo="https://i.mjh.nz/.images/te-reo.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-te-reo" tvg-chno="10",Te Reo
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-te-reo" tvg-logo="https://i.mjh.nz/.images/te-reo.png" group-title="New Zealand 🇳🇿" channel-id="mjh-te-reo" tvg-chno="10",Te Reo
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/te-reo.m3u8
-#EXTINF:-1 tvg-id="mjh-mood-1287" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1743730111010.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-mood-1287",The Groat
-#EXTVLCOPT:http-user-agent=otg/1.5.1
+#EXTINF:-1 tvg-id="mjh-mood-1287" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1796517050156160522.png" group-title="New Zealand 🇳🇿" channel-id="mjh-mood-1287",The Groat (TV)
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/mood-1287.m3u8
-#EXTINF:-1 tvg-id="mjh-three" tvg-logo="https://i.mjh.nz/.images/three.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-three" tvg-chno="3",Three
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-three" tvg-logo="https://i.mjh.nz/.images/three.png" group-title="New Zealand 🇳🇿" channel-id="mjh-three" tvg-chno="3",Three
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/three.m3u8
-#EXTINF:-1 tvg-id="mjh-three-plus1" tvg-logo="https://i.mjh.nz/.images/three-plus1.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-three-plus1" tvg-chno="13",ThreePlus1
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-three-plus1" tvg-logo="https://i.mjh.nz/.images/three-plus1.png" group-title="New Zealand 🇳🇿" channel-id="mjh-three-plus1" tvg-chno="13",ThreePlus1
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/three-plus1.m3u8
-#EXTINF:-1 tvg-id="mjh-sky-fast4" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/1gHJMQllMFrDalQ3o1yiBd/b223fc44c242254ebcda81101698527a/Logo_-_default.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-sky-fast4",True Crime
-#EXTVLCOPT:http-user-agent=otg/1.5.1
+#EXTINF:-1 tvg-id="mjh-trackside-1" tvg-logo="https://i.mjh.nz/.images/trackside-1.png" group-title="New Zealand 🇳🇿" channel-id="mjh-trackside-1" tvg-chno="23",Trackside 1
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
-https://i.mjh.nz/.r/sky-fast4.m3u8
-#EXTINF:-1 tvg-id="mjh-tvsn-shopping" tvg-logo="https://i.mjh.nz/.images/tvsn-shopping.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-tvsn-shopping",TVSN Shopping
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+https://i.mjh.nz/.r/trackside-1.m3u8
+#EXTINF:-1 tvg-id="mjh-trackside-2" tvg-logo="https://i.mjh.nz/.images/trackside-2.png" group-title="New Zealand 🇳🇿" channel-id="mjh-trackside-2" tvg-chno="24",Trackside 2
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
-https://i.mjh.nz/.r/tvsn-shopping.m3u8
-#EXTINF:-1 tvg-id="mjh-wairarapa-tv" tvg-logo="https://i.mjh.nz/.images/wairarapa-tv.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-wairarapa-tv" tvg-chno="41",Wairarapa TV
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+https://i.mjh.nz/.r/trackside-2.m3u8
+#EXTINF:-1 tvg-id="mjh-trackside-premier" tvg-logo="https://i.mjh.nz/.images/trackside-premier.png" group-title="New Zealand 🇳🇿" channel-id="mjh-trackside-premier",Trackside Premier
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+https://i.mjh.nz/.r/trackside-premier.m3u8
+#EXTINF:-1 tvg-id="mjh-tvnz-1" tvg-logo="https://i.mjh.nz/.images/tvnz-1.png" group-title="New Zealand 🇳🇿" channel-id="mjh-tvnz-1" tvg-chno="1",TVNZ 1
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
+#KODIPROP:inputstream.adaptive.license_key=https://c.mjh.nz/tvnz-1-wv
+https://i.mjh.nz/.r/tvnz-1.mpd
+#EXTINF:-1 tvg-id="mjh-tvnz-2" tvg-logo="https://i.mjh.nz/.images/tvnz-2.png" group-title="New Zealand 🇳🇿" channel-id="mjh-tvnz-2" tvg-chno="2",TVNZ 2
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+#KODIPROP:inputstream.adaptive.manifest_type=mpd
+#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
+#KODIPROP:inputstream.adaptive.license_key=https://c.mjh.nz/tvnz-2-wv
+https://i.mjh.nz/.r/tvnz-2.mpd
+#EXTINF:-1 tvg-id="mjh-wairarapa-tv" tvg-logo="https://i.mjh.nz/.images/wairarapa-tv.png" group-title="New Zealand 🇳🇿" channel-id="mjh-wairarapa-tv" tvg-chno="41",Wairarapa TV
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/wairarapa-tv.m3u8
-#EXTINF:-1 tvg-id="mjh-maori-tv" tvg-logo="https://i.mjh.nz/.images/maori-tv.png" group-title="New Zealand 🇳🇿*" channel-id="mjh-maori-tv" tvg-chno="5",Whakaata Māori
-#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client)
+#EXTINF:-1 tvg-id="mjh-sky-fast2" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/4sdV9uGhLQRMYrBdMtGTNs/15a364e6a26ee48cff2979fa9f90bf51/Logo_-_default.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-fast2",Warner Bros TV Deadliest Catch
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+https://i.mjh.nz/.r/sky-fast2.m3u8
+#EXTINF:-1 tvg-id="mjh-sky-fast6" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/7lHULtKhOa2XUCfUvXAvL5/23ce1169fbdbda0a219f6af3211b73eb/Logo_Images_-_default.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-fast6",Warner Bros TV House Hunters
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+https://i.mjh.nz/.r/sky-fast6.m3u8
+#EXTINF:-1 tvg-id="mjh-sky-fast1" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/laHWrOWVIUsYpUq2F7y0r/900f30b379ffadcdd49ea43ff83dc3d9/Logo_Images_-_default.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-fast1",Warner Bros TV Motorheads
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+https://i.mjh.nz/.r/sky-fast1.m3u8
+#EXTINF:-1 tvg-id="mjh-sky-fast5" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/6fSJzwOG5r7dfPc2uP4n7m/1e3923f6869c29300e3d76597c341282/Logo_Images_-_default.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-fast5",Warner Bros TV Paranormal
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+https://i.mjh.nz/.r/sky-fast5.m3u8
+#EXTINF:-1 tvg-id="mjh-sky-fast4" tvg-logo="https://contentful-images.digital.skyone.co.nz/v3/hf0kmuqe0d45/1gHJMQllMFrDalQ3o1yiBd/b223fc44c242254ebcda81101698527a/Logo_-_default.png" group-title="New Zealand 🇳🇿" channel-id="mjh-sky-fast4",Warner Bros TV True Crime
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+https://i.mjh.nz/.r/sky-fast4.m3u8
+#EXTINF:-1 tvg-id="mjh-maori-tv" tvg-logo="https://i.mjh.nz/.images/maori-tv.png" group-title="New Zealand 🇳🇿" channel-id="mjh-maori-tv" tvg-chno="5",Whakaata Māori
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/maori-tv.m3u8
+#EXTINF:-1 tvg-id="mjh-mood-1286" tvg-logo="https://gizmeon-vod.lg.mncdn.com/thumbnails/fastchannel/1796033565490623324.png" group-title="New Zealand 🇳🇿" channel-id="mjh-mood-1286" tvg-chno="39",Wildflower (TV)
+#EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
+#EXTVLCOPT:http-referrer=
+https://i.mjh.nz/.r/mood-1286.m3u8
 #EXTINF:-1 tvg-id="africa24.en" tvg-name="Africa 24 English" tvg-logo="https://i.postimg.cc/xkTLzMKz/image.png" group-title="News - Africa 🗺️",Africa 24
 https://edge20.vedge.infomaniak.com/livecast/ik:africa24english/manifest.m3u8
 #EXTINF:-1 tvg-id="abcnews.au" tvg-name="ABC News Australia" tvg-logo="https://i.postimg.cc/jDyMXHnt/image.png" group-title="News - Australia 📺",ABC News Australia
