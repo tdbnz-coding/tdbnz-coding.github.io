@@ -1,5 +1,5 @@
 #EXTM3U url-tvg="https://github.com/matthuisman/i.mjh.nz/raw/refs/heads/master/nzau/epg.xml.gz"
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/pTmm8hrS/images-q-tbn-ANd9Gc-SKc-CBnc-p8z-Zw-F9ekl-Aho-Hf0w40n-Oo-D6m-OVXNO6t-XFe-A-s-10.jpg" group-title="@ - Updated 08/08/26 - 12:30pm",Updated 08/08/26 - 12:30pm
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/pTmm8hrS/images-q-tbn-ANd9Gc-SKc-CBnc-p8z-Zw-F9ekl-Aho-Hf0w40n-Oo-D6m-OVXNO6t-XFe-A-s-10.jpg" group-title="@ - Updated 08/08/26 - 12:30pm",Updated 29/12/2026
 https://i.mjh.nz/.r/ch200.m3u8
 #EXTINF:-1 tvg-id="mjh-seven-ade" tvg-logo="https://i.mjh.nz/.images/auto-seven-ade-9608a4.png" group-title="Australia - Adelaide 🇦🇺*" channel-id="mjh-seven-ade" tvg-chno="71",Seven
 #EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
@@ -61,6 +61,8 @@ https://i.mjh.nz/.r/10shake-sa.m3u8
 #EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
 https://i.mjh.nz/.r/c44.m3u8
+#EXTINF:-1 tvg-id="africanews.en" tvg-name="Africanews English" tvg-logo="https://i.postimg.cc/QK573brv/image.png" group-title="Australia - Adelaide 🇦🇺*",Africanews
+https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8
 #EXTINF:-1 tvg-id="mjh-seven-bri" tvg-logo="https://i.mjh.nz/.images/auto-seven-bri-9608a4.png" group-title="Australia - Brisbane 🇦🇺*" channel-id="mjh-seven-bri" tvg-chno="71",Seven
 #EXTVLCOPT:http-user-agent=otg/1.5.1 (AppleTv Apple TV 4; tvOS16.0; appletv.client) libcurl/7.58.0 OpenSSL/1.0.2o zlib/1.2.11 clib/1.8.56
 #EXTVLCOPT:http-referrer=
@@ -1001,8 +1003,6 @@ https://i.mjh.nz/.r/10-youtv.m3u8
 https://jmp2.uk/plu-6452c814939a590008567a3b.m3u8
 #EXTINF:-1 tvg-id="6452c77ed3fdde00080eb3a8" tvg-name="90s Kids TV 2" tvg-logo="https://images.pluto.tv/channels/6452c77ed3fdde00080eb3a8/colorLogoPNG.png" group-title="Kids" channel-id="6452c77ed3fdde00080eb3a8-us" tvg-chno="3787",90s Kids TV 2
 https://jmp2.uk/plu-6452c77ed3fdde00080eb3a8.m3u8
-#EXTINF:-1 tvg-id="24hoursfreemovies.us" tvg-name="24 Hours Free Movies" tvg-logo="https://i.postimg.cc/G42pcxLx/image.png" group-title="Movies 🎬",24 Hours Free Movies
-https://d1b5mlajbmvkjv.cloudfront.net/v1/master/9d062541f2ff39b5c0f48b743c6411d25f62fc25/UDU-DistroTV/145.m3u8?ads.vf=7FhdsxqVxOi
 #EXTINF:-1 tvg-id="70scinema.us" tvg-name="70s Cinema" tvg-logo="https://i.postimg.cc/sGjJxNHH/image.png" group-title="Movies 🎬",70s Cinema
 https://jmp2.uk/plu-5f4d878d3d19b30007d2e782.m3u8
 #EXTINF:-1 tvg-name="Kids Movie Club" tvg-logo="https://i.postimg.cc/SJMt5JzF/image.png" group-title="Movies 🎬",Kids Movie Club
@@ -1123,8 +1123,6 @@ https://i.mjh.nz/.r/wairarapa-tv.m3u8
 https://i.mjh.nz/.r/maori-tv.m3u8
 #EXTINF:-1 tvg-id="africa24.en" tvg-name="Africa 24 English" tvg-logo="https://i.postimg.cc/xkTLzMKz/image.png" group-title="News - Africa 🗺️",Africa 24
 https://edge20.vedge.infomaniak.com/livecast/ik:africa24english/manifest.m3u8
-#EXTINF:-1 tvg-id="africanews.en" tvg-name="Africanews English" tvg-logo="https://i.postimg.cc/QK573brv/image.png" group-title="News - Africa 🗺️",Africanews
-https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8
 #EXTINF:-1 tvg-id="abcnews.au" tvg-name="ABC News Australia" tvg-logo="https://i.postimg.cc/jDyMXHnt/image.png" group-title="News - Australia 📺",ABC News Australia
 https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
 #EXTINF:-1 tvg-id="foxsportsnews.au" tvg-name="Fox Sports News" tvg-logo="https://i.postimg.cc/YCft96LV/image.png" group-title="News - Australia 📺",Fox Sports News
@@ -1139,8 +1137,6 @@ https://skynewsau-live-premium.akamaized.net/hls/live/2105306/skynewsextra/live_
 https://jmp2.uk/plu-6536725167bd1a00084481bc.m3u8
 #EXTINF:-1 tvg-id="66a8f01914a2bb00084dd86c" tvg-name="CBC News British Columbia" tvg-logo="https://images.pluto.tv/channels/66a8f01914a2bb00084dd86c/colorLogoPNG.png" group-title="News - Canada 🇨🇦" channel-id="66a8f01914a2bb00084dd86c-ca" tvg-chno="1065",CBC News British Columbia
 https://jmp2.uk/plu-66a8f01914a2bb00084dd86c.m3u8
-#EXTINF:-1 tvg-name="CBC News Network" tvg-logo="https://i.postimg.cc/2VL8KFwy/image.png" group-title="News - Canada 🇨🇦",CBC News Network
-https://aegis-cloudfront-1.tubi.video/c71ce9b6-cddb-4cec-b0db-2f09289f8782/master1080P.m3u8
 #EXTINF:-1 tvg-id="6536721dbfbaec00088687c0" tvg-name="CBC News Toronto" tvg-logo="https://images.pluto.tv/channels/6536721dbfbaec00088687c0/colorLogoPNG.png" group-title="News - Canada 🇨🇦" channel-id="6536721dbfbaec00088687c0-ca" tvg-chno="1055",CBC News Toronto
 https://jmp2.uk/plu-6536721dbfbaec00088687c0.m3u8
 #EXTINF:-1 tvg-id="6350fdd266e9ea0007bedec5" tvg-name="CBS News 24/7" tvg-logo="https://images.pluto.tv/channels/6350fdd266e9ea0007bedec5/colorLogoPNG.png" group-title="News - Canada 🇨🇦" channel-id="6350fdd266e9ea0007bedec5-ca" tvg-chno="1020",CBS News 24/7
@@ -1183,12 +1179,6 @@ https://hls.afintl.com/hls/stream.m3u8
 https://dash2.antik.sk/live/test_bbc_world/playlist.m3u8
 #EXTINF:-1 tvg-id="6231eb3865be650007f59595" tvg-name="CBS News 24/7" tvg-logo="https://images.pluto.tv/channels/6231eb3865be650007f59595/colorLogoPNG.png" group-title="News - United Kingdom 🇬🇧" channel-id="6231eb3865be650007f59595-gb" tvg-chno="850",CBS News 24/7
 https://jmp2.uk/plu-6231eb3865be650007f59595.m3u8
-#EXTINF:-1 tvg-id="abc2.wmar" tvg-name="ABC 2 Baltimore" tvg-logo="https://i.postimg.cc/44pGBCXz/image.png" group-title="News - United States 📰",ABC 2 Baltimore
-https://aegis-cloudfront-1.tubi.video/c28d1ca8-9467-4798-81dc-09c1d6e90be1/playlist.m3u8
-#EXTINF:-1 tvg-id="abc27.wtxl" tvg-name="ABC 27 Tallahassee" tvg-logo="https://i.postimg.cc/PPp3Lstk/image.png" group-title="News - United States 📰",ABC 27 Tallahassee
-https://aegis-cloudfront-1.tubi.video/e739361e-fa12-4cac-92f3-e0dbf332cd88/playlist.m3u8
-#EXTINF:-1 tvg-id="abc9.wmur" tvg-name="ABC 9 Manchester" tvg-logo="https://i.postimg.cc/ZBw7NJ9X/image.png" group-title="News - United States 📰",ABC 9 Manchester
-https://aegis-cloudfront-1.tubi.video/b77ffe96-c5d1-43a7-8687-306ff244d725/playlist.m3u8
 #EXTINF:-1 tvg-id="bloomberg.us" tvg-name="Bloomberg" tvg-logo="https://i.postimg.cc/X76KF5vV/image.png" group-title="News - United States 📰",Bloomberg (1)
 https://www.bloomberg.com/media-manifest/streams/phoenix-us.m3u8
 #EXTINF:-1 tvg-id="bloomberg.us" tvg-name="Bloomberg" tvg-logo="https://i.postimg.cc/X76KF5vV/image.png" group-title="News - United States 📰",Bloomberg (2)
@@ -1231,8 +1221,6 @@ https://jmp2.uk/plu-5eb1b17aa5277e00083f6521.m3u8
 https://jmp2.uk/plu-60cb6df2b2ad610008cd5bea.m3u8
 #EXTINF:-1 tvg-id="62cdc813f5def500070361eb" tvg-name="CBS News Texas" tvg-logo="https://images.pluto.tv/channels/62cdc813f5def500070361eb/colorLogoPNG.png" group-title="News - United States 📰" channel-id="62cdc813f5def500070361eb-us" tvg-chno="2570",CBS News Texas
 https://jmp2.uk/plu-62cdc813f5def500070361eb.m3u8
-#EXTINF:-1 tvg-id="foxnews.us" tvg-name="Fox News Channel" tvg-logo="https://i.postimg.cc/jWxLJYQG/image.png" group-title="News - United States 📰",Fox News Channel
-http://45.190.28.50/FOX_NEWS/index.m3u8
 #EXTINF:-1 tvg-id="foxnewsradio.us" tvg-name="Fox News Radio" tvg-logo="https://i.postimg.cc/vDVHTmwX/image.png" group-title="News - United States 📰",Fox News Radio
 https://radiovid.foxnews.com/hls/live/661547/RADIOVID/index_2692.m3u8
 #EXTINF:-1 tvg-id="reuters.us" tvg-name="Reuters TV" tvg-logo="https://i.postimg.cc/hh6s8pYp/image.png" group-title="News - United States 📰",Reuters TV
